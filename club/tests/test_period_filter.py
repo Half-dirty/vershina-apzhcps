@@ -54,3 +54,16 @@ def test_f7_empty_result_has_clear_message(client,history):
     response=client.get(reverse('groups'),{'first':'2020-01-01','last':'2020-01-01'})
     assert not response.context['items'].exists()
     assert 'За выбранный период восхождений не найдено.' in response.content.decode()
+
+@pytest.mark.parametrize('mountain',['²','999999999999999999999999999999','-1','mountain'])
+def test_invalid_mountain_filter_returns_form_error(client,history,mountain):
+    response=client.get(reverse('groups'),{'mountain':mountain})
+    assert response.status_code==200 and response.context['mountain_error']
+    assert not response.context['items'].exists()
+    assert Event.objects.get().code=='INVALID_INPUT'
+
+def test_f4_last_calendar_date_is_rejected_without_server_error(client,history):
+    response=client.get(reverse('reports'),{'first':'9999-12-31','last':'9999-12-31'})
+    assert response.status_code==200 and response.context['form'].errors
+    assert response.context['people'] is None
+    assert Event.objects.get().code=='INVALID_INPUT'

@@ -1,0 +1,108 @@
+{
+  "tool": "pgspot",
+  "version": "0.9.4",
+  "files": 11,
+  "failed": false,
+  "normalization": "Only pg_dump transport headers and restrict nonce removed; SQL retained",
+  "results": [
+    {
+      "file": "db/schema/0001_initial.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 177\nPS001: Unqualified operator: '>=' in height >= 0 at line 283\nPS001: Unqualified operator: '>' in height > 0 at line 283\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "docs/evidence/lr8/prod-baseline.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 297\nPS001: Unqualified operator: '>' in height > 0 at line 297\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "docs/evidence/lr8/stage-baseline.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 297\nPS001: Unqualified operator: '>' in height > 0 at line 297\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "docs/evidence/lr8/stage-manual-note-schema.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 298\nPS001: Unqualified operator: '>' in height > 0 at line 298\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "docs/evidence/lr8/test-baseline.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 297\nPS001: Unqualified operator: '>' in height > 0 at line 297\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "docs/evidence/lr8/test-note-schema.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 298\nPS001: Unqualified operator: '>' in height > 0 at line 298\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "schema/baseline-lr3.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 297\nPS001: Unqualified operator: '>' in height > 0 at line 297\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "schema/current.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 298\nPS001: Unqualified operator: '>' in height > 0 at line 298\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    },
+    {
+      "file": "schema/migrations/0002_ascentgroup_note.sql",
+      "return_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "unknown": 0,
+      "blocked": false,
+      "output": "Errors: 0 Warnings: 0 Unknown: 0"
+    },
+    {
+      "file": "schema/migrations/0003_climber_phone.sql",
+      "return_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "unknown": 0,
+      "blocked": false,
+      "output": "Errors: 0 Warnings: 0 Unknown: 0"
+    },
+    {
+      "file": "schema/note-v1.sql",
+      "return_code": 1,
+      "errors": 0,
+      "warnings": 3,
+      "unknown": 0,
+      "blocked": false,
+      "output": "PS001: Unqualified operator: '>=' in ended_at >= started_at at line 191\nPS001: Unqualified operator: '>=' in height >= 0 at line 298\nPS001: Unqualified operator: '>' in height > 0 at line 298\n\n Errors: 0 Warnings: 3 Unknown: 0"
+    }
+  ]
+}

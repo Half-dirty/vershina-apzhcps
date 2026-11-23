@@ -23,7 +23,7 @@ else:
 def api(method,path,data=None,text=False):
     body=None if data is None else (data.encode() if text else json.dumps(data).encode())
     request=urllib.request.Request(URL+'/app/rest/'+path,body,method=method,
-        headers={'Authorization':AUTH,'Accept':'application/json',
+        headers={'Authorization':AUTH,'Accept':'text/plain' if text else 'application/json',
                  'Content-Type':'text/plain' if text else 'application/json'})
     try:
         with urllib.request.urlopen(request,timeout=90) as response:
@@ -79,7 +79,7 @@ def configure():
         api('POST','buildTypes',{'id':'Vershina_Container','name':'Сборка и проверка Docker','project':{'id':'Vershina'},
             'description':'Все ветки: Docker и PostgreSQL-тесты; только dev/prod: Docker Hub',
             'settings':properties({'checkoutMode':'ON_SERVER','artifactRules':'reports/** => reports','maxRunningBuilds':'1'}),
-            'parameters':properties({'env.BUILD_NUMBER':'%build.number%','env.BUILD_BRANCH':'%teamcity.build.branch%',
+            'parameters':properties({'env.BUILD_NUMBER':'%build.number%','env.BUILD_ID':'%teamcity.build.id%','env.BUILD_BRANCH':'%teamcity.build.branch%',
                                      'env.BUILD_REVISION':'%build.vcs.number%'}),
             'vcs-root-entries':{'vcs-root-entry':[{'id':'Vershina_Git','vcs-root':{'id':'Vershina_Git'}}]},
             'steps':{'step':[{'id':'BuildAndTest','name':'Docker → PostgreSQL-тесты → публикация dev/prod',

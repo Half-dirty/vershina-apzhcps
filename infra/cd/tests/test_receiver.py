@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import tarfile
 import tempfile
 import unittest
@@ -14,7 +15,7 @@ spec=importlib.util.spec_from_file_location('receiver',Path(__file__).resolve().
 receiver=importlib.util.module_from_spec(spec);spec.loader.exec_module(receiver)
 REVISION='a'*40
 TAG='ci-17-'+REVISION
-TEMP_ROOT=Path(__file__).resolve().parents[3]/'.local/cd-protocol-tests'
+TEMP_ROOT=Path(os.environ.get('VERSHINA_PROTOCOL_TEMP',str(Path(__file__).resolve().parents[3]/'.local/cd-protocol-tests')))
 TEMP_ROOT.mkdir(parents=True,exist_ok=True)
 tempfile.tempdir=str(TEMP_ROOT)
 

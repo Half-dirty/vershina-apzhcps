@@ -1,0 +1,28 @@
+{
+  "prod_key_fingerprint": "SHA256:82tDNSQQ4QNn09D3VpZJdBalHycFlyPkLTF3/7DrfI4",
+  "ordinary_prod_shell_refused": true,
+  "records": [
+    {
+      "stand": "STAGE",
+      "receiver_root_owned": true,
+      "forced_commands_only": true,
+      "old_operator_keys_preserved": true,
+      "docker_hub_credentials_copied": false
+    },
+    {
+      "stand": "PROD",
+      "receiver_root_owned": true,
+      "forced_commands_only": true,
+      "old_operator_keys_preserved": true,
+      "docker_hub_credentials_copied": false
+    },
+    {
+      "stand": "STAGE",
+      "schema_sha256": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e"
+    },
+    {
+      "stand": "PROD",
+      "schema_sha256": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51"
+    }
+  ]
+}

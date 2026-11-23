@@ -1,0 +1,24 @@
+{
+  "stand": "TEST",
+  "build": 35,
+  "revision": "07947f03fdb488f1a38961cc86bc18a8049c3d08",
+  "image": "nkuznetsov241326/vershina:ci-35-07947f03fdb488f1a38961cc86bc18a8049c3d08",
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "TEST",
+    "version": "0.5.0+07947f0",
+    "database": "postgresql"
+  },
+  "before_counts": "7|10|8|24",
+  "after_counts": "7|10|8|24",
+  "before_schema_sha256": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+  "after_schema_sha256": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "backup": {
+    "file": ".local/backups/test-before-phone-07947f0.dump",
+    "sha256": "9283c4790cee0def3d2f72c20f0fdbd8ed5ffc914bceb254dcd21e94f5c3c89e",
+    "bytes": 39631
+  },
+  "phone_column": "YES|character varying",
+  "migrations": "Django migrate applied 0003_climber_phone; no seed or volume removal"
+}

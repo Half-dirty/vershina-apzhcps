@@ -1,3 +1,4 @@
+from datetime import date
 from django import forms
 from .models import AscentGroup, Climber, Mountain
 
@@ -11,7 +12,7 @@ class MountainForm(forms.ModelForm):
 class ClimberForm(forms.ModelForm):
     class Meta:
         model = Climber
-        fields = ['full_name', 'address']
+        fields = ['full_name', 'address', 'phone']
 
 class GroupForm(forms.ModelForm):
     class Meta:
@@ -37,4 +38,9 @@ class PeriodForm(forms.Form):
         data = super().clean()
         if data.get('first') and data.get('last') and data['first'] > data['last']:
             raise forms.ValidationError('Начальная дата не может быть позже конечной.')
+        if data.get('last') == date.max:
+            self.add_error('last', 'Указанная граница периода не поддерживается.')
         return data
+
+class MountainFilterForm(forms.Form):
+    mountain = forms.IntegerField(min_value=1, max_value=9223372036854775807)

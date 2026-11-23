@@ -1,0 +1,18 @@
+VERSHINA - LR8 MANUAL-ORDER - STAGE
+$ live column definition: note
+note|text|YES
+$ actual applied club migrations
+0001_initial
+0002_ascentgroup_note
+$ business counts: mountains | climbers | groups | memberships
+6|10|8|24
+$ current web /health/ (application not replaced during manual DDL)
+{
+  "project": "vershina",
+  "status": "ok",
+  "environment": "STAGE",
+  "version": "0.3.0+aa16478",
+  "database": "postgresql"
+}
+$ native pg_dump normalized schema SHA256
+5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e

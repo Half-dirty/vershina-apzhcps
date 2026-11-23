@@ -118,14 +118,9 @@ def health(address):
     with urllib.request.urlopen('http://'+address+':8080/health/',timeout=15) as response:return json.load(response)
 
 def deploy(tag,revision,stand):
-    branch,address=STANDS[stand]
-    if command('git','status','--porcelain'):raise ValueError('Working tree has changes; delivery refused.')
-    command('git','fetch','origin',branch)
-    if command('git','rev-parse','FETCH_HEAD')!=revision:
-        raise ValueError('Branch has advanced; wait for its current successful build.')
+    _,address=STANDS[stand]
+    check_release(tag,revision,stand)
     image=REPOSITORY+':'+tag
-    if command('docker','image','inspect',image,'--format','{{.Config.User}}')!='10001:10001':
-        raise ValueError('Validated application image is missing.')
     old_revision=command('git','rev-parse','HEAD')
     env=ROOT/'.local/compose.env';previous=env.read_bytes()
     backup=ROOT/'.local/compose.env.previous';backup.write_bytes(previous);backup.chmod(0o600)
@@ -140,8 +135,7 @@ def deploy(tag,revision,stand):
         os.replace(replacement,env)
         compose('config','--quiet')
         compose('up','-d','--wait','db')
-        # LR5 is a code-only update. Pending schema changes require the explicit
-        # schema workflow from LR8 and are not applied silently here.
+        # Database changes must pass the separately authorized schema workflow.
         compose('run','--rm','-T','web','python','manage.py','migrate','--check')
         compose('up','-d','--no-deps','--wait','web')
         result=health(address)
@@ -154,8 +148,27 @@ def deploy(tag,revision,stand):
         compose('up','-d','--no-deps','--wait','web')
         raise
 
+def check_release(tag,revision,stand):
+    branch,_=STANDS[stand]
+    if command('git','status','--porcelain'):raise ValueError('Working tree has changes; delivery refused.')
+    command('git','fetch','origin',branch)
+    if command('git','rev-parse','FETCH_HEAD')!=revision:
+        raise ValueError('Branch has advanced; wait for its current successful build.')
+    image=REPOSITORY+':'+tag
+    if command('docker','image','inspect',image,'--format','{{.Config.User}}')!='10001:10001':
+        raise ValueError('Validated application image is missing.')
+
 def main():
     stand=Path('/etc/vershina-stand').read_text().strip()
+    from vershina_schema import DatabaseDelivery,parse_request
+    request=parse_request(os.environ.get('SSH_ORIGINAL_COMMAND',''),stand)
+    if request:
+        delivery=DatabaseDelivery(ROOT,stand,command,compose)
+        action=request.pop('action')
+        if action!='schema':check_release(request['tag'],request['revision'],stand)
+        method=getattr(delivery,action.replace('-','_'))
+        print(json.dumps(method(**request),ensure_ascii=False))
+        return
     action,tag,revision=validate(os.environ.get('SSH_ORIGINAL_COMMAND',''),stand)
     if action=='load':result=load_image(tag,sys.stdin.buffer)
     elif action=='deploy':result=deploy(tag,revision,stand)
