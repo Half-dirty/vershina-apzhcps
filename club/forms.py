@@ -22,6 +22,10 @@ class GroupForm(forms.ModelForm):
 class MemberForm(forms.Form):
     climber = forms.ModelChoiceField(label='Альпинист', queryset=Climber.objects.all())
 
+class GroupNoteForm(forms.Form):
+    note = forms.CharField(label='Примечание', max_length=1000, required=False,
+                           widget=forms.Textarea(attrs={'rows':3}))
+
 class FinishForm(forms.Form):
     ended_at = forms.DateTimeField(label='Фактическое завершение', widget=DATETIME_WIDGET)
 
