@@ -1,0 +1,30 @@
+vershina-stage
+Ubuntu 24.04.5 LTS
+vmware
+lo               UNKNOWN        127.0.0.1/8 
+wan0             UP             192.168.247.141/24 metric 100 
+lan0             UP             192.168.26.52/24 
+PING 192.168.26.51 (192.168.26.51) 56(84) bytes of data.
+64 bytes from 192.168.26.51: icmp_seq=1 ttl=64 time=0.466 ms
+64 bytes from 192.168.26.51: icmp_seq=2 ttl=64 time=0.744 ms
+64 bytes from 192.168.26.51: icmp_seq=3 ttl=64 time=0.763 ms
+
+--- 192.168.26.51 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2058ms
+rtt min/avg/max/mdev = 0.466/0.657/0.763/0.135 ms
+PING 192.168.26.53 (192.168.26.53) 56(84) bytes of data.
+64 bytes from 192.168.26.53: icmp_seq=1 ttl=64 time=0.607 ms
+64 bytes from 192.168.26.53: icmp_seq=2 ttl=64 time=0.507 ms
+64 bytes from 192.168.26.53: icmp_seq=3 ttl=64 time=0.623 ms
+
+--- 192.168.26.53 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2072ms
+rtt min/avg/max/mdev = 0.507/0.579/0.623/0.051 ms
+origin	git@github.com:Half-dirty/vershina-apzhcps.git (fetch)
+origin	git@github.com:Half-dirty/vershina-apzhcps.git (push)
+559f508
+Python 3.12.3
+5.2.19
+psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+active
+{"project": "vershina", "status": "ok", "environment": "STAGE", "version": "0.1.0", "database": "postgresql"}

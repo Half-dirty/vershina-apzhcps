@@ -1,0 +1,47 @@
+[
+  {
+    "stand": "test",
+    "url": "http://192.168.26.51:8000",
+    "login": true,
+    "unauthenticated_redirect": true,
+    "mountains": 6,
+    "health": {
+      "project": "vershina",
+      "status": "ok",
+      "environment": "TEST",
+      "version": "0.1.0",
+      "database": "postgresql"
+    },
+    "page_errors": []
+  },
+  {
+    "stand": "stage",
+    "url": "http://192.168.26.52:8000",
+    "login": true,
+    "unauthenticated_redirect": true,
+    "mountains": 6,
+    "health": {
+      "project": "vershina",
+      "status": "ok",
+      "environment": "STAGE",
+      "version": "0.1.0",
+      "database": "postgresql"
+    },
+    "page_errors": []
+  },
+  {
+    "stand": "prod",
+    "url": "http://192.168.26.53:8000",
+    "login": true,
+    "unauthenticated_redirect": true,
+    "mountains": 6,
+    "health": {
+      "project": "vershina",
+      "status": "ok",
+      "environment": "PROD",
+      "version": "0.1.0",
+      "database": "postgresql"
+    },
+    "page_errors": []
+  }
+]
