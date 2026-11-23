@@ -45,8 +45,10 @@ until docker exec "${prefix}-db" pg_isready -U ci -d vershina >/dev/null 2>&1; d
     sleep 2
 done
 # The image contains the same source and dependency set that will be delivered.
-docker run --name "${prefix}-tests" --network "$prefix" --env-file "$temporary/tests.env" --entrypoint python "$image" -m pytest --tb=no -p no:cacheprovider --junitxml=/tmp/tests.xml
+test_result=0
+docker run --name "${prefix}-tests" --network "$prefix" --env-file "$temporary/tests.env" --entrypoint python "$image" -m pytest --tb=no -p no:cacheprovider --junitxml=/tmp/tests.xml || test_result=$?
 docker cp "${prefix}-tests:/tmp/tests.xml" reports/tests.xml
+[ "$test_result" -eq 0 ] || exit "$test_result"
 printf '%s\n' "$BUILD_REVISION" > reports/revision.txt
 printf '%s\n' "$image" > reports/image.txt
 case "$BUILD_BRANCH" in
