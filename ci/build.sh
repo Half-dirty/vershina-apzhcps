@@ -16,10 +16,15 @@ case "$BUILD_REVISION" in *[!0-9a-f]*|'') exit 2;; esac
 image="nkuznetsov241326/vershina:ci-${BUILD_NUMBER}-${BUILD_REVISION}"
 prefix="vershina-ci-${BUILD_NUMBER}"
 temporary=$(mktemp -d)
+# Docker Hub credentials stay mounted read-only; Buildx writes only temporary
+# builder metadata into this independently writable directory.
+BUILDX_CONFIG="$temporary/buildx"
+export BUILDX_CONFIG
 cleanup() {
     docker rm -f "${prefix}-tests" "${prefix}-db" >/dev/null 2>&1 || true
     docker network rm "$prefix" >/dev/null 2>&1 || true
     rm -f "$temporary/database.env" "$temporary/tests.env"
+    rm -rf "$temporary/buildx"
     rmdir "$temporary" 2>/dev/null || true
 }
 trap cleanup EXIT HUP INT TERM

@@ -33,7 +33,12 @@ def api(method,path,data=None,text=False):
             except json.JSONDecodeError:return raw.decode()
     except urllib.error.HTTPError as error:
         # Never expose an error body which may contain authentication parameters.
-        raise RuntimeError(f'TeamCity REST {method} {path.split("?")[0]}: HTTP {error.code}') from None
+        detail=error.read().decode(errors='replace')
+        hidden=[AUTH,os.environ.get('TEAMCITY_ADMIN_PASSWORD',''),os.environ.get('TEAMCITY_TOKEN','')]
+        if isinstance(data,dict):hidden.extend(str(value) for key,value in data.items() if 'password' in key.lower() or 'token' in key.lower())
+        for value in hidden:
+            if value:detail=detail.replace(value,'[redacted]')
+        raise RuntimeError(f'TeamCity REST {method} {path.split("?")[0]}: HTTP {error.code}; {detail[:1200]}') from None
 
 def properties(values):
     return {'property':[{'name':key,'value':value} for key,value in values.items()]}
@@ -42,6 +47,7 @@ def configure():
     users=api('GET','users').get('user',[])
     if not any(user.get('username')=='admin' for user in users):
         raise SystemExit('Create the administrator in the first-start wizard before running setup.')
+    auth_settings=api('GET','server/authSettings')
     projects=api('GET','projects').get('project',[])
     if not any(project['id']=='Vershina' for project in projects):
         api('POST','projects',{'id':'Vershina','name':'Вершина','parentProject':{'locator':'id:_Root'},
@@ -51,8 +57,13 @@ def configure():
         access={'username':'nikita','password':secrets.token_urlsafe(24),'url':URL}
         path=private/'teamcity-personal.json'
         if path.exists():access=json.loads(path.read_text())
-        api('POST','users',{'username':access['username'],'password':access['password'],
-            'name':'Кузнецов Никита Владимирович','roles':{'role':[{'roleId':'PROJECT_DEVELOPER','scope':'p:Vershina'}]}})
+        user_data={'username':access['username'],'password':access['password'],
+                   'name':'Кузнецов Никита Владимирович'}
+        # Preserve the server's existing authorization mode. Professional defaults
+        # to simple mode; only one course project exists on this private server.
+        if auth_settings.get('perProjectPermissions'):
+            user_data['roles']={'role':[{'roleId':'PROJECT_DEVELOPER','scope':'p:Vershina'}]}
+        api('POST','users',user_data)
         path.write_text(json.dumps(access,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         if os.name!='nt':path.chmod(0o600)
     roots=api('GET','vcs-roots').get('vcs-root',[])
