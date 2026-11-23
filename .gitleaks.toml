@@ -1,0 +1,13 @@
+title = "Vershina: default rules, generated scan reports excluded"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated reports and local runtime are not checked-in source; never scan private runtime credentials"
+paths = [
+  '''(^|/)reports/''',
+  '''(^|/)\.git/''',
+  '''(^|/)\.local/''',
+  '''(^|/)\.venv/''',
+]

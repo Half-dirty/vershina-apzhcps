@@ -1,0 +1,10 @@
+VERSHINA - LR5 STEPS
+$ saved TeamCity REST response: buildTypes/id:Vershina_Container/steps
+1. Docker → PostgreSQL-тесты → публикация dev/prod
+sh ci/build.sh
+Execution policy: default
+2. Доставка dev на STAGE
+case "$BUILD_BRANCH" in dev|refs/heads/dev|'<default>') sh ci/deploy-stage.sh ;; *) echo "STAGE
+delivery skipped for this branch" ;; esac
+Execution policy: default
+Step 2 executes only after step 1 succeeds.

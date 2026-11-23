@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-23",
+  "pages": 13,
+  "reference_pages": 13,
+  "all_page_images_reviewed": true,
+  "teamcity_version": "2026.2.2 (239308)",
+  "successful_builds": [
+    2,
+    4,
+    5
+  ],
+  "tests_each": 42,
+  "personal_users": 1,
+  "private_registry": "nkuznetsov241326/vershina",
+  "published_branches": [
+    "dev",
+    "prod"
+  ],
+  "hashes": {
+    "docx": "7f0eaf90884ead6d26c0341c116977b7a3e8cd7060a248abda4a01a85aa60142",
+    "pdf": "07cc58ae9a41b0a337c4aa29c2d07ac3087aa4c8ab34af25f2c39019c04d480b"
+  }
+}

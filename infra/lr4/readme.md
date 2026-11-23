@@ -1,6 +1,6 @@
 # TeamCity на учебной TEST-ВМ
 
-Сервер: http://192.168.26.51:8111. Запущены официальные `jetbrains/teamcity-server` и `jetbrains/teamcity-agent`; фактическая версия сервера 2026.2.2, build 239308. На момент подготовки этой инструкции мастер первого запуска ожидает личного принятия лицензии и создания администратора.
+Сервер: http://192.168.26.51:8111. Запущены официальные `jetbrains/teamcity-server` и `jetbrains/teamcity-agent`; фактическая версия сервера 2026.2.2, build 239308. Лицензия принята и администратор admin создан лично пользователем. Настройка завершена: успешные сборки fix №2, dev №4 и prod №5, по 42 теста; dev/prod опубликованы в Docker Hub.
 
 Серверный каталог `/srv/teamcity/data` и журналы `/srv/teamcity/logs` сохраняются на TEST. Для учебного одиночного сервера выбрана встроенная HSQLDB; она не заменяет PostgreSQL приложения и не предназначена для промышленной установки TeamCity.
 
@@ -17,6 +17,6 @@
 
 Сборка создаёт образ из текущего коммита и проверяет его на отдельной временной PostgreSQL. Тестовые контейнеры и сеть удаляются по завершении. В Docker Hub отправляются только успешные dev/prod: неизменяемый тег `ci-<номер>-<полный SHA>` и указатель соответствующей ветки. Feature/Fix проходят сборку и тесты без публикации. Параметры TeamCity: `env.BUILD_NUMBER=%build.number%`, `env.BUILD_BRANCH=%teamcity.build.branch%`, `env.BUILD_REVISION=%build.vcs.number%`.
 
-Ручная предварительная проверка сценария на TEST: 42 теста PostgreSQL прошли, публикация была пропущена. Это проверка сценария, а не результат ещё не настроенного запуска TeamCity. Финальное выполнение ЛР4 фиксируется только после успешных реальных сборок и проверки образов в Docker Hub.
+Ручная предварительная проверка сценария на TEST: 42 теста PostgreSQL прошли, публикация была пропущена. Это проверка сценария, а не результат ещё не настроенного запуска TeamCity. После предварительной проверки выполнены реальные успешные сборки TeamCity №2, №4 и №5. Публикации dev/prod подтверждены журналами и Docker Hub; подробности — docs/evidence/lr4/publications.json.
 
 Официальные инструкции: [серверный Docker-образ](https://hub.docker.com/r/jetbrains/teamcity-server/), [Docker на сборщике](https://hub.docker.com/r/jetbrains/teamcity-agent/), [REST для конфигураций](https://www.jetbrains.com/help/teamcity/rest/create-and-delete-build-configurations.html), [VCS roots](https://www.jetbrains.com/help/teamcity/rest/manage-vcs-roots.html).

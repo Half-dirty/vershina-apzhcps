@@ -1,0 +1,4 @@
+[13:38:26] :	 [Step 1/1] collected 42 items
+[13:38:29] :	 [Step 1/1] ============================== 42 passed in 3.07s ==============================
+[13:38:30] :	 [Step 1/1] Built and tested branch fix/lr4-buildx; registry publication skipped
+[13:38:32] :	 [Step 1/1] Process exited with code 0

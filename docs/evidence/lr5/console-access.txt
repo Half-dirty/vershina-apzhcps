@@ -1,0 +1,15 @@
+VERSHINA - LR5 ACCESS
+$ saved result: restricted STAGE SSH key test
+{
+  "requested_command": "id",
+  "return_code": 1,
+  "ordinary_shell_command_rejected": true,
+  "message": "Application delivery refused: Unsupported delivery request."
+}
+$ saved Linux protocol test result
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.022s
+
+OK
+

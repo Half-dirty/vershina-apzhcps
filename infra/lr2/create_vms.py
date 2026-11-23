@@ -9,9 +9,11 @@ root=Path(__file__).resolve().parents[2]; local=root/'.local'; vmroot=local/'vms
 cfg=json.loads((root/'infra/lr2/topology.json').read_text(encoding='utf8'))
 image=local/'images/noble-server-cloudimg-amd64.vmdk'
 expected=cfg['image_sha256']
-assert hashlib.sha256(image.read_bytes()).hexdigest()==expected,'Image hash mismatch'
+if hashlib.sha256(image.read_bytes()).hexdigest()!=expected:
+ raise SystemExit('Image hash mismatch')
 sums=(local/'images/SHA256SUMS').read_text()
-assert any(expected in s and 'noble-server-cloudimg-amd64.vmdk' in s for s in sums.splitlines()),'Published hash mismatch'
+if not any(expected in s and 'noble-server-cloudimg-amd64.vmdk' in s for s in sums.splitlines()):
+ raise SystemExit('Published hash mismatch')
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--plan',action='store_true',help='Validate image and list targets without changing files')
 args=parser.parse_args()

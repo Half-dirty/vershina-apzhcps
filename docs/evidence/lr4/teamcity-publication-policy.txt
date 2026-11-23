@@ -1,0 +1,21 @@
+    attempt=$((attempt+1))
+    [ "$attempt" -le 40 ] || { echo 'CI database did not become ready'; exit 1; }
+    sleep 2
+done
+# The image contains the same source and dependency set that will be delivered.
+docker run --name "${prefix}-tests" --network "$prefix" --env-file "$temporary/tests.env" --entrypoint python "$image" -m pytest --tb=no -p no:cacheprovider --junitxml=/tmp/tests.xml
+docker cp "${prefix}-tests:/tmp/tests.xml" reports/tests.xml
+printf '%s\n' "$BUILD_REVISION" > reports/revision.txt
+printf '%s\n' "$image" > reports/image.txt
+case "$BUILD_BRANCH" in
+    dev|prod)
+        docker push "$image"
+        docker tag "$image" "nkuznetsov241326/vershina:$BUILD_BRANCH"
+        docker push "nkuznetsov241326/vershina:$BUILD_BRANCH"
+        printf 'Published branch %s\n' "$BUILD_BRANCH"
+        ;;
+    *) printf 'Built and tested branch %s; registry publication skipped\n' "$BUILD_BRANCH";;
+esac
+docker image inspect "$image" --format '{{.Id}}' > reports/image-id.txt
+VERSHINA TEST - LR4 PUBLICATION-POLICY
+$ tail -n 19 ci/build.sh (actual TeamCity checkout)

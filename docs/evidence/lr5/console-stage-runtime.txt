@@ -1,0 +1,16 @@
+VERSHINA - LR5 STAGE-RUNTIME
+$ git rev-parse HEAD
+fe8a0b112e7f5bca81e2efa60edc34900c45a803
+$ docker compose ps
+db | Up 2 hours (healthy)
+web | Up 6 minutes (healthy)
+$ business data counts: mountains | climbers | groups | memberships
+6|10|8|24
+$ /health/
+{
+  "project": "vershina",
+  "status": "ok",
+  "environment": "STAGE",
+  "version": "0.3.0+fe8a0b1",
+  "database": "postgresql"
+}

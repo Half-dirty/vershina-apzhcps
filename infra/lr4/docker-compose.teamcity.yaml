@@ -1,0 +1,40 @@
+# For a fresh TEST installation. Existing docker-run containers are preserved.
+# Prepare the host directories as UID/GID 1000; set DOCKER_GID from the host socket.
+name: vershina-ci
+services:
+  server:
+    image: jetbrains/teamcity-server@sha256:9ebf5cd757d2a49030bd57437764a6e7d67310ff2cf7eeae7ab5d6e3373196da
+    container_name: vershina-teamcity
+    ports:
+      - '192.168.26.51:8111:8111'
+    environment:
+      TEAMCITY_SERVER_MEM_OPTS: '-Xms256m -Xmx1100m -XX:ReservedCodeCacheSize=240m'
+    volumes:
+      - /srv/teamcity/data:/data/teamcity_server/datadir
+      - /srv/teamcity/logs:/opt/teamcity/logs
+      - /home/lab/.ssh/vershina_repo:/run/vershina/repo-key:ro
+      - /home/lab/.ssh/known_hosts:/home/tcuser/.ssh/known_hosts:ro
+    mem_limit: 1700m
+    restart: unless-stopped
+  agent:
+    image: jetbrains/teamcity-agent@sha256:1313b8923ce620772e234df378fe65cbe2768a150b4d578aa43754807ef3f7ec
+    container_name: vershina-teamcity-agent
+    group_add:
+      - '${DOCKER_GID:?Set the group ID of /var/run/docker.sock on TEST}'
+    environment:
+      SERVER_URL: http://192.168.26.51:8111
+      AGENT_NAME: Vershina-TEST
+      DOCKER_CONFIG: /home/buildagent/.docker
+    volumes:
+      - /srv/teamcity/agent-conf:/data/teamcity_agent/conf
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/lab/.docker/config.json:/home/buildagent/.docker/config.json:ro
+      # Separate restricted STAGE key; prepare /srv/teamcity/deploy before LR5.
+      - /srv/teamcity/deploy:/run/vershina-deploy:ro
+      - /opt/buildagent/work:/opt/buildagent/work
+      - /opt/buildagent/temp:/opt/buildagent/temp
+      - /opt/buildagent/system:/opt/buildagent/system
+      - /opt/buildagent/tools:/opt/buildagent/tools
+      - /opt/buildagent/plugins:/opt/buildagent/plugins
+    mem_limit: 1100m
+    restart: unless-stopped

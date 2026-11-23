@@ -1,0 +1,9 @@
+vershina-teamcity-agent | Up 25 minutes
+vershina-teamcity | Up 25 minutes
+VERSHINA TEST - LR4 RUNTIME
+$ docker ps --filter name=teamcity
+TeamCity: 2026.2.2 (build 239308) build 239308
+Server URL: http://192.168.26.51:8111
+Agent: {"id": 1, "name": "Vershina-TEST", "connected": true, "enabled": true, "authorized": true}
+Data: /srv/teamcity/data; logs: /srv/teamcity/logs
+Server memory limit: 1700 MB; agent: 1100 MB

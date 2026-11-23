@@ -1,0 +1,13 @@
+VERSHINA TEST - LR4 RESULTS
+$ TeamCity REST GET /app/rest/builds (all branches)
+#1 | dev | finished | FAILURE
+  Exit code 1 (Step: Docker → PostgreSQL-тесты → публикация dev/prod (Command Line)) (new)
+#2 | fix/lr4-buildx | finished | SUCCESS
+  Tests passed: 42
+#3 | fix/lr4-buildx | finished | UNKNOWN
+  Canceled (Exit code 143 (Step: Docker → PostgreSQL-тесты → публикация dev/prod (Command Line)) (new))
+#4 | dev | finished | SUCCESS
+  Tests passed: 42
+#5 | prod | finished | SUCCESS
+  Tests passed: 42
+Build #1: environment issue fixed in PR #1; build #3: duplicate canceled.

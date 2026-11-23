@@ -1,0 +1,80 @@
+[
+  {
+    "id": 7,
+    "number": "7",
+    "status": "SUCCESS",
+    "state": "finished",
+    "branchName": "feature/group-period-filter",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/7",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T140231+0000",
+    "finishDate": "20261123T140252+0000",
+    "triggered": {
+      "type": "vcs"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "81d63abf548a885cd485a8d366cc017bdd851972"
+        }
+      ]
+    },
+    "testOccurrences": {
+      "count": 50,
+      "failed": 0,
+      "passed": 50
+    }
+  },
+  {
+    "id": 8,
+    "number": "8",
+    "status": "SUCCESS",
+    "state": "finished",
+    "branchName": "feature/group-period-filter",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/8",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T140711+0000",
+    "finishDate": "20261123T140732+0000",
+    "triggered": {
+      "type": "vcs"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "80fc7740a3a0b5b0587f5d654f849b75aa2b8deb"
+        }
+      ]
+    },
+    "testOccurrences": {
+      "count": 50,
+      "failed": 0,
+      "passed": 50
+    }
+  },
+  {
+    "id": 9,
+    "number": "9",
+    "status": "SUCCESS",
+    "state": "finished",
+    "branchName": "dev",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/9",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T141312+0000",
+    "finishDate": "20261123T141444+0000",
+    "triggered": {
+      "type": "vcs"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "fe8a0b112e7f5bca81e2efa60edc34900c45a803"
+        }
+      ]
+    },
+    "testOccurrences": {
+      "count": 50,
+      "failed": 0,
+      "passed": 50
+    }
+  }
+]

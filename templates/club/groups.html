@@ -1,1 +1,33 @@
-{% extends 'base.html' %}{% block content %}<div class="page-title"><div><div class="eyebrow">ИСТОРИЯ КЛУБА</div><h1>Восхождения</h1></div><a class="button" href="{% url 'group_new' %}">Создать группу</a></div>{% if selected_mountain %}<p>Показана история выбранной вершины. <a href="{% url 'groups' %}">Все вершины</a></p>{% endif %}<div class="table-wrap"><table><thead><tr><th>Группа</th><th>Вершина</th><th>Начало</th><th>Завершение</th><th>Состав</th></tr></thead><tbody>{% for item in items %}<tr><td><a href="{% url 'group' item.pk %}">{{ item.name }}</a></td><td>{{ item.mountain.name }}</td><td>{{ item.started_at|date:'d.m.Y H:i' }}</td><td>{% if item.ended_at %}{{ item.ended_at|date:'d.m.Y H:i' }}{% else %}<span class="badge">Не завершено</span>{% endif %}</td><td>{{ item.members.all|length }} чел.</td></tr>{% empty %}<tr><td colspan="5">Восхождений пока нет.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-title">
+  <div><div class="eyebrow">ИСТОРИЯ КЛУБА</div><h1>Восхождения</h1></div>
+  <a class="button" href="{% url 'group_new' %}">Создать группу</a>
+</div>
+{% if selected_mountain %}
+<p>Показана история выбранной вершины. <a href="{% url 'groups' %}">Все вершины</a></p>
+{% endif %}
+<p>Выберите дни, с которыми пересекается восхождение. Обе даты включаются; без периода показываются все группы.</p>
+<form class="period" method="get">
+  {% if selected_mountain %}<input type="hidden" name="mountain" value="{{ selected_mountain }}">{% endif %}
+  {{ period_form.as_p }}
+  <button type="submit">Показать за период</button>
+  <a href="{% url 'groups' %}{% if selected_mountain %}?mountain={{ selected_mountain|urlencode }}{% endif %}">Сбросить период</a>
+</form>
+<div class="table-wrap"><table>
+  <thead><tr><th>Группа</th><th>Вершина</th><th>Начало</th><th>Завершение</th><th>Состав</th></tr></thead>
+  <tbody>
+  {% for item in items %}
+  <tr>
+    <td><a href="{% url 'group' item.pk %}">{{ item.name }}</a></td>
+    <td>{{ item.mountain.name }}</td>
+    <td>{{ item.started_at|date:'d.m.Y H:i' }}</td>
+    <td>{% if item.ended_at %}{{ item.ended_at|date:'d.m.Y H:i' }}{% else %}<span class="badge">Не завершено</span>{% endif %}</td>
+    <td>{{ item.members.all|length }} чел.</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">{% if period_form.errors %}Исправьте даты периода.{% elif period_form.is_bound %}За выбранный период восхождений не найдено.{% else %}Восхождений пока нет.{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

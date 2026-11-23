@@ -1,0 +1,13 @@
+VERSHINA TEST - LR4 PIPELINE
+$ TeamCity REST GET /app/rest/buildTypes/id:Vershina_Container
+Name: Сборка и проверка Docker
+checkoutMode: ON_SERVER
+artifactRules: reports/** => reports
+Step: Docker → PostgreSQL-тесты → публикация dev/prod
+Command: sh ci/build.sh
+env.BUILD_BRANCH = %teamcity.build.branch%
+env.BUILD_NUMBER = %build.number%
+env.BUILD_REVISION = %build.vcs.number%
+Trigger: vcsTrigger {"branchFilter": "+:*", "enableQueueOptimization": "true", "quietPeriod": "30", "quietPeriodMode": "USE_CUSTOM"}
+Feature: xml-report-plugin {"xmlReportParsing.reportDirs": "reports/tests.xml", "xmlReportParsing.reportType": "junit"}
+Publish: dev/prod only. Fix/Feature: build and test only.

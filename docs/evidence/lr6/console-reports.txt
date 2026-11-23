@@ -1,0 +1,9 @@
+VERSHINA - LR6 REPORTS
+$ saved TeamCity build 14 artifacts
+Bandit generated_at: 2026-11-23T14:45:37Z
+Severity: {'LOW': 64, 'MEDIUM': 3}
+Test IDs: {'B101': 45, 'B106': 1, 'B404': 6, 'B603': 11, 'B310': 3, 'B607': 1}
+Parse errors: 0
+Maximum severity HIGH: 0
+Gitleaks findings: 0
+No baseline / no globally disabled Bandit checks.
