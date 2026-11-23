@@ -9,7 +9,7 @@ SCHEMAS={
 }
 # Filled from the actual TEST pg_dump after the second change, before enabling
 # the new receiver. No arbitrary future schema is authorized by this module.
-PHONE_SCHEMA=None
+PHONE_SCHEMA='e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5'
 TAG=re.compile(r'ci-([0-9]+)-([0-9a-f]{40})\Z')
 HASH=re.compile(r'[0-9a-f]{64}\Z')
 DATABASE_ACTIONS={'schema','backup','verify-backup','migrate'}
@@ -210,6 +210,7 @@ class DatabaseDelivery:
         return self.command('docker','run','--rm','--network','vershina_default','--read-only',
             '--tmpfs','/tmp','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','384m',
             '--env-file',str(self.root/'.local/web.env'),'-v','vershina_app_logs:/app/logs',
+            '-e','PGOPTIONS=-c lock_timeout=5s -c statement_timeout=120s',
             '--entrypoint','python',image,*args)
 
     def migrate(self,tag,revision,before,target):

@@ -178,5 +178,41 @@
       "failed": 0,
       "passed": 54
     }
+  },
+  {
+    "id": 35,
+    "number": "35",
+    "branchName": "feature/lr8-auto-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T185747+0000",
+    "finishDate": "20261123T185828+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/35",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "07947f03fdb488f1a38961cc86bc18a8049c3d08",
+          "vcsBranchName": "refs/heads/feature/lr8-auto-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T185747+0000"
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
   }
 ]
