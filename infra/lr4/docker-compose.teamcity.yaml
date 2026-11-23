@@ -29,6 +29,8 @@ services:
       - /srv/teamcity/agent-conf:/data/teamcity_agent/conf
       - /var/run/docker.sock:/var/run/docker.sock
       - /home/lab/.docker/config.json:/home/buildagent/.docker/config.json:ro
+      # Separate restricted STAGE key; prepare /srv/teamcity/deploy before LR5.
+      - /srv/teamcity/deploy:/run/vershina-deploy:ro
       - /opt/buildagent/work:/opt/buildagent/work
       - /opt/buildagent/temp:/opt/buildagent/temp
       - /opt/buildagent/system:/opt/buildagent/system

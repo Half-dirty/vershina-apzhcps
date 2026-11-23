@@ -1,0 +1,6 @@
+{
+  "requested_command": "id",
+  "return_code": 1,
+  "ordinary_shell_command_rejected": true,
+  "message": "Application delivery refused: Unsupported delivery request."
+}

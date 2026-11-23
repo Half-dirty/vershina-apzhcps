@@ -1,0 +1,10 @@
+{
+  "stand": "STAGE",
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "STAGE",
+    "version": "0.2.0",
+    "database": "postgresql"
+  }
+}

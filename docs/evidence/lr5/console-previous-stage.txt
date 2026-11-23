@@ -1,0 +1,12 @@
+VERSHINA - LR5 PREVIOUS-STAGE
+$ saved STAGE status before first delivery
+{
+  "stand": "STAGE",
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "STAGE",
+    "version": "0.2.0",
+    "database": "postgresql"
+  }
+}

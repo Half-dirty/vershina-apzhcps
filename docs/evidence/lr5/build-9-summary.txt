@@ -1,0 +1,10 @@
+[14:13:31] :	 [Step 1/2] ============================== 50 passed in 4.34s ==============================
+[14:13:37] :	 [Step 1/2] ci-9-fe8a0b112e7f5bca81e2efa60edc34900c45a803: digest: sha256:7a217c8e1e5436c82843b20bf1d557a9a4d129a83733f88c3c07db2d3f34ecf2 size: 856
+[14:13:41] :	 [Step 1/2] dev: digest: sha256:7a217c8e1e5436c82843b20bf1d557a9a4d129a83733f88c3c07db2d3f34ecf2 size: 856
+[14:13:41] :	 [Step 1/2] Published branch dev
+[14:13:42] :	 [Step 1/2] Process exited with code 0
+[14:13:43] : Step 2/2: Доставка dev на STAGE (Command Line) (50s)
+[14:13:44] :	 [Step 2/2] ci-9-fe8a0b112e7f5bca81e2efa60edc34900c45a803: Pulling from nkuznetsov241326/vershina
+[14:14:06] :	 [Step 2/2] {"action": "load", "image": "nkuznetsov241326/vershina:ci-9-fe8a0b112e7f5bca81e2efa60edc34900c45a803", "validated": true}
+[14:14:33] :	 [Step 2/2] {"action": "deploy", "stand": "STAGE", "revision": "fe8a0b112e7f5bca81e2efa60edc34900c45a803", "image": "nkuznetsov241326/vershina:ci-9-fe8a0b112e7f5bca81e2efa60edc34900c45a803", "health": {"project": "vershina", "status": "ok", "environment": "STAGE", "version": "0.3.0+fe8a0b1", "database": "postgresql"}, "database_volume_removed": false}
+[14:14:33] :	 [Step 2/2] Process exited with code 0

@@ -1,0 +1,12 @@
+VERSHINA - LR5 PULL-REQUEST
+$ GitHub connector: saved PR #2 metadata
+url: https://github.com/Half-dirty/vershina-apzhcps/pull/2
+title: Добавить фильтр восхождений по периоду и доставку на STAGE
+base: dev
+head: feature/group-period-filter
+user: Half-dirty
+merged: True
+merge_commit_sha: fe8a0b112e7f5bca81e2efa60edc34900c45a803
+merged_at: 2026-11-23T14:11:59Z
+commits: 2
+changed_files: 15
