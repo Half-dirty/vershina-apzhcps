@@ -1,0 +1,15 @@
+{
+  "stand": "PROD",
+  "revision": "ffac739c27a852441cd614e2830b1774a5962d0f",
+  "schema_before": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+  "schema_after": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "target_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "approved_migrations": [
+    "0002_ascentgroup_note",
+    "0003_climber_phone"
+  ],
+  "backup_sha256": "051046401c0d42ba2afde4d22db96861706a1c5744007e8ca2f45895c79c3914",
+  "verified_backup": true,
+  "business_records_preserved": true,
+  "database_volume_removed": false
+}

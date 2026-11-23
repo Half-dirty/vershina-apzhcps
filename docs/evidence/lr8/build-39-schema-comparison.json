@@ -1,0 +1,14 @@
+{
+  "stand": "STAGE",
+  "tag": "ci-39-1f5f4c1eada3358693705dc40ab007526369696c",
+  "revision": "1f5f4c1eada3358693705dc40ab007526369696c",
+  "reference": {
+    "stand": "TEST",
+    "schema_sha256": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5"
+  },
+  "schema_before": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+  "target_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "committed_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "precomparison_passed": true,
+  "already_identical": false
+}

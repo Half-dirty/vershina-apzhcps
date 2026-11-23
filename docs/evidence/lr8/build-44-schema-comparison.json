@@ -1,0 +1,14 @@
+{
+  "stand": "PROD",
+  "tag": "ci-44-ffac739c27a852441cd614e2830b1774a5962d0f",
+  "revision": "ffac739c27a852441cd614e2830b1774a5962d0f",
+  "reference": {
+    "stand": "STAGE",
+    "schema_sha256": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5"
+  },
+  "schema_before": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+  "target_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "committed_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "precomparison_passed": true,
+  "already_identical": false
+}

@@ -1,6 +1,8 @@
 # Полный каталог тестов приложения
 
-33 функции pytest, 50 запусков с учётом параметров: 3 модульных и 47 интеграционных. PostgreSQL в изолированной тестовой БД. Семь проверок протокола доставки считаются отдельно и не увеличивают функциональный охват приложения.
+43 функции pytest, 63 запуска: 3 модульных и 60 интеграционных. PostgreSQL в отдельной тестовой БД. Дополнительно CI выполняет 20 проверок ограниченного протокола доставки.
+
+T01–T33 — исходные 50 случаев ЛР7; их снимок сохранён в docs/evidence/lr7/test-catalog.json и test-cases.json. T34–T43 — примечание, телефон и дополнительные граничные проверки ЛР8.
 
 | ID / функция | Модули и данные | Ожидаемый результат | Запуски |
 |---|---|---|---|
@@ -37,5 +39,13 @@
 | T31 test_f7_invalid_period_does_not_show_unfiltered_history | F7: четыре набора: 04.07→03.07; только 03.07; last=not-a-date; обе даты 31.12.9999 | Для каждого: HTTP 200, ошибка формы, пустой результат и Event INVALID_INPUT | 4 |
 | T32 test_f7_blank_period_restores_full_history | F7: GET с first=last=""; четыре группы PostgreSQL | Форма не связана с периодом; возвращены все четыре группы | 1 |
 | T33 test_f7_empty_result_has_clear_message | F7: GET за 01.01.2020, когда восхождений нет | Пустой результат и понятное сообщение об отсутствии восхождений | 1 |
-
-Исходники, строка начала и связь с F1–F9: test-catalog.json. Каталог описывает текущие тесты; успешные и ошибочные запуски CI фиксируются отдельно в docs/evidence/lr7.
+| T34 test_note_saves_for_open_group | POST note открытой группе без участников | Примечание сохранено; группа открыта, состав пуст | 1 |
+| T35 test_note_is_optional_and_editable_for_closed_group | Завершённая группа с участником, исходное note=NULL | Примечание изменено, завершение и состав сохранены | 1 |
+| T36 test_note_can_be_cleared | Существующее примечание, POST пустого значения | note становится NULL | 1 |
+| T37 test_invalid_note_keeps_existing_data_and_records_rejection | 1001 символ вместо сохранённого примечания | HTTP 200 и ошибка; старое значение сохранено, INVALID_INPUT | 1 |
+| T38 test_phone_optional_existing_record | Исходный альпинист без телефона, GET списка | NULL допустим; HTTP 200, поле телефона доступно | 1 |
+| T39 test_phone_saved_without_replacing_person | Редактирование существующего ID, вымышленный номер +7 (000) 000-00-00 | Телефон сохранён; прежние ФИО/адрес и количество записей сохранены | 1 |
+| T40 test_phone_cleared_to_null | POST пустого телефона вместо существующего | Телефон становится NULL, успешный redirect | 1 |
+| T41 test_invalid_phone_preserves_record_and_logs_rejection | Некорректный not-a-phone и нежелательное новое ФИО | Ошибка формы; прежняя запись сохранена, INVALID_INPUT | 1 |
+| T42 test_invalid_mountain_filter_returns_form_error | Четыре неверных mountain: ², слишком большой ID, -1, mountain | HTTP 200; понятная ошибка, пустой результат и INVALID_INPUT | 4 |
+| T43 test_f4_last_calendar_date_is_rejected_without_server_error | Интервал 9999-12-31–9999-12-31 | Ошибка формы вместо 500; люди не показаны, INVALID_INPUT | 1 |

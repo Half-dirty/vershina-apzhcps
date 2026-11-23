@@ -2,7 +2,7 @@
 
 baseline-lr3.sql — исходная схема трёх контейнерных стендов до изменений ЛР8.
 current.sql — текущая целевая схема, выгруженная штатным pg_dump с TEST.
-На первом этапе эти файлы совпадают; при изменениях current.sql обновляется, прежние версии сохраняются отдельно.
+Исходная схема: baseline-lr3.sql; первое изменение note: note-v1.sql; второе phone: phone-v2.sql. current.sql совпадает с phone-v2.sql и реальными схемами трёх стендов после ЛР8.
 
 Выгрузка: PostgreSQL 16, pg_dump --schema-only --schema=public --no-owner --no-privileges.
 Данные, пароли и владельцы в файл не включаются. infra/lr8/schema_tools.py удаляет только изменяемые служебные заголовки и nonce команд psql restrict/unrestrict; содержимое SQL и остальные пробелы сохраняются.

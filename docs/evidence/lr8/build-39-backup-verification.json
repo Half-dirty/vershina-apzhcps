@@ -1,0 +1,25 @@
+{
+  "stand": "STAGE",
+  "tag": "ci-39-1f5f4c1eada3358693705dc40ab007526369696c",
+  "backup_sha256": "53d5b597fa6a7467f7e75b5cc7fb4665dbd94cbf883ac5e2b64cb41bfcadcf24",
+  "bytes": 39490,
+  "verified_by_isolated_restore": true,
+  "all_table_counts": {
+    "auth_group": 0,
+    "auth_group_permissions": 0,
+    "auth_permission": 40,
+    "auth_user": 1,
+    "auth_user_groups": 0,
+    "auth_user_user_permissions": 0,
+    "club_ascentgroup": 8,
+    "club_climber": 10,
+    "club_event": 1,
+    "club_membership": 24,
+    "club_mountain": 6,
+    "django_content_type": 10,
+    "django_migrations": 17,
+    "django_session": 3
+  },
+  "snapshot_sha256": "9b2d8793e815504a346bbf39dbd7ded6f60942b1193337e42d9a5345084a788e",
+  "host_ports_published": false
+}

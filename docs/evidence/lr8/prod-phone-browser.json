@@ -1,0 +1,17 @@
+{
+  "stand": "prod",
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "PROD",
+    "version": "0.5.0+ffac739",
+    "database": "postgresql"
+  },
+  "optional_phone_saved_and_reloaded": true,
+  "original_fields_preserved": true,
+  "phone_is_fictitious_fixture": true,
+  "note_still_available": true,
+  "existing_note_preserved": null,
+  "mobile_edit_no_overflow": true,
+  "page_errors": []
+}

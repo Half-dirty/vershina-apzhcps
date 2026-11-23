@@ -214,5 +214,344 @@
       "failed": 0,
       "passed": 63
     }
+  },
+  {
+    "id": 36,
+    "number": "36",
+    "branchName": "feature/lr8-auto-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T190347+0000",
+    "finishDate": "20261123T190418+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/36",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "b1a3899c67f2d76ad8390c850e7b1125466d9f5a",
+          "vcsBranchName": "refs/heads/feature/lr8-auto-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T190347+0000"
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  },
+  {
+    "id": 37,
+    "number": "37",
+    "branchName": "feature/lr8-auto-schema",
+    "status": "FAILURE",
+    "state": "finished",
+    "statusText": "Tests passed: 63; exit code 1 (Step: Docker → PostgreSQL-тесты → публикация dev/prod (Command Line)) (new)",
+    "startDate": "20261123T190904+0000",
+    "finishDate": "20261123T190935+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/37",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "e11be9577b1357bf35f7ad70d5778995e20e0cba",
+          "vcsBranchName": "refs/heads/feature/lr8-auto-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "user",
+      "date": "20261123T190901+0000",
+      "user": {
+        "username": "nikita",
+        "name": "Кузнецов Никита Владимирович",
+        "id": 2,
+        "href": "/app/rest/users/id:2"
+      }
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  },
+  {
+    "id": 38,
+    "number": "38",
+    "branchName": "feature/lr8-auto-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T191121+0000",
+    "finishDate": "20261123T191202+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/38",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "3c227a02753206c1a8b4920b93c6d4dc3f82f5af",
+          "vcsBranchName": "refs/heads/feature/lr8-auto-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "user",
+      "date": "20261123T191108+0000",
+      "user": {
+        "username": "nikita",
+        "name": "Кузнецов Никита Владимирович",
+        "id": 2,
+        "href": "/app/rest/users/id:2"
+      }
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  },
+  {
+    "id": 39,
+    "number": "39",
+    "branchName": "dev",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T191537+0000",
+    "finishDate": "20261123T191757+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/39",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "1f5f4c1eada3358693705dc40ab007526369696c",
+          "vcsBranchName": "refs/heads/dev",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T191537+0000"
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  },
+  {
+    "id": 40,
+    "number": "1",
+    "branchName": "prod",
+    "status": "FAILURE",
+    "state": "finished",
+    "statusText": "Tests passed: 63; the build was triggered in the branch prod which does not correspond to any branch monitored by the build VCS roots (the branch is either closed or excluded / not matched by any branch specification). Because of that default branch ...",
+    "startDate": "20261123T192129+0000",
+    "finishDate": "20261123T192310+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Production/40",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "d1ed0eba2a01d21aec0b5d72ff9edaf6be1fb080",
+          "vcsBranchName": "refs/heads/prod",
+          "vcs-root-instance": {
+            "id": "2",
+            "vcs-root-id": "Vershina_Prod_Git",
+            "name": "Вершина / prod",
+            "href": "/app/rest/vcs-root-instances/id:2"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "user",
+      "date": "20261123T192123+0000",
+      "user": {
+        "username": "nikita",
+        "name": "Кузнецов Никита Владимирович",
+        "id": 2,
+        "href": "/app/rest/users/id:2"
+      }
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  },
+  {
+    "id": 41,
+    "number": "N/A",
+    "branchName": "refs/heads/prod",
+    "status": "UNKNOWN",
+    "state": "finished",
+    "statusText": "Canceled",
+    "startDate": "20261123T192306+0000",
+    "finishDate": "20261123T192306+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Production/41",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "d1ed0eba2a01d21aec0b5d72ff9edaf6be1fb080",
+          "vcsBranchName": "refs/heads/prod",
+          "vcs-root-instance": {
+            "id": "2",
+            "vcs-root-id": "Vershina_Prod_Git",
+            "name": "Вершина / prod",
+            "href": "/app/rest/vcs-root-instances/id:2"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T192127+0000"
+    }
+  },
+  {
+    "id": 42,
+    "number": "40",
+    "branchName": "feature/lr8-auto-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T192637+0000",
+    "finishDate": "20261123T192709+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/42",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "cefb689a28e7a3b149d97f3f282daf1344d72527",
+          "vcsBranchName": "refs/heads/feature/lr8-auto-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "user",
+      "date": "20261123T192605+0000",
+      "user": {
+        "username": "nikita",
+        "name": "Кузнецов Никита Владимирович",
+        "id": 2,
+        "href": "/app/rest/users/id:2"
+      }
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  },
+  {
+    "id": 43,
+    "number": "41",
+    "branchName": "dev",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T192947+0000",
+    "finishDate": "20261123T193148+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/43",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "4e6df981edc05cef6a6a8f7638d5b7cd9836e9db",
+          "vcsBranchName": "refs/heads/dev",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T192947+0000"
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  },
+  {
+    "id": 44,
+    "number": "2",
+    "branchName": "refs/heads/prod",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T193357+0000",
+    "finishDate": "20261123T193608+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Production/44",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "ffac739c27a852441cd614e2830b1774a5962d0f",
+          "vcsBranchName": "refs/heads/prod",
+          "vcs-root-instance": {
+            "id": "2",
+            "vcs-root-id": "Vershina_Prod_Git",
+            "name": "Вершина / prod",
+            "href": "/app/rest/vcs-root-instances/id:2"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T193357+0000"
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
   }
 ]

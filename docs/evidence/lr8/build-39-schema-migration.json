@@ -1,0 +1,14 @@
+{
+  "stand": "STAGE",
+  "revision": "1f5f4c1eada3358693705dc40ab007526369696c",
+  "schema_before": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+  "schema_after": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "target_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "approved_migrations": [
+    "0003_climber_phone"
+  ],
+  "backup_sha256": "53d5b597fa6a7467f7e75b5cc7fb4665dbd94cbf883ac5e2b64cb41bfcadcf24",
+  "verified_backup": true,
+  "business_records_preserved": true,
+  "database_volume_removed": false
+}

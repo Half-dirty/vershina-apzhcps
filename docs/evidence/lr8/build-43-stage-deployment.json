@@ -1,0 +1,16 @@
+{
+  "action": "deploy",
+  "stand": "STAGE",
+  "revision": "4e6df981edc05cef6a6a8f7638d5b7cd9836e9db",
+  "image": "nkuznetsov241326/vershina:ci-43-4e6df981edc05cef6a6a8f7638d5b7cd9836e9db",
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "STAGE",
+    "version": "0.5.0+4e6df98",
+    "database": "postgresql"
+  },
+  "database_volume_removed": false,
+  "schema_sha256": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "matches_reference": true
+}
