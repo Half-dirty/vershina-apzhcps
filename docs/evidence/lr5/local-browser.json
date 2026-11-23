@@ -1,0 +1,20 @@
+{
+  "stand": "local",
+  "url": "http://127.0.0.1:8881",
+  "initial_groups": 8,
+  "filtered_groups": [
+    "Группа 03",
+    "Группа 04"
+  ],
+  "invalid_period_rejected": true,
+  "reset_restored": true,
+  "mobile_no_page_overflow": true,
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "LOCAL",
+    "version": "0.3.0",
+    "database": "postgresql"
+  },
+  "page_errors": []
+}

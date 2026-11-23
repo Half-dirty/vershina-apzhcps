@@ -74,9 +74,20 @@ def edit_climber(request, pk=None):
 def groups(request):
     items = AscentGroup.objects.select_related('mountain').prefetch_related('members')
     mountain = request.GET.get('mountain', '')
+    has_period = bool(request.GET.get('first') or request.GET.get('last'))
+    form = forms.PeriodForm(request.GET if has_period else None)
+    if form.is_bound:
+        if form.is_valid():
+            try:
+                items = queries.overlapping_groups(form.cleaned_data['first'], form.cleaned_data['last']).prefetch_related('members')
+            except (OverflowError, ValueError):
+                form.add_error('last', 'Указанная граница периода не поддерживается.')
+        if form.errors:
+            items = items.none()
+            invalid_form_hook(request, form)
     if mountain.isdigit():
         items = items.filter(mountain_id=int(mountain))
-    return render(request, 'club/groups.html', {'items': items, 'selected_mountain': mountain})
+    return render(request, 'club/groups.html', {'items': items, 'selected_mountain': mountain, 'period_form': form})
 
 @login_required
 def new_group(request):
