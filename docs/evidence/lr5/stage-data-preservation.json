@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-23",
+  "counts_before": {
+    "mountains": 6,
+    "climbers": 10,
+    "groups": 8,
+    "memberships": 24
+  },
+  "before_health_version": "0.2.0",
+  "counts_after": {
+    "mountains": 6,
+    "climbers": 10,
+    "groups": 8,
+    "memberships": 24
+  },
+  "after_health_version": "0.3.0+fe8a0b1",
+  "database_volume_removed": false,
+  "source": "Actual SSH SQL count query before and after the first delivery"
+}

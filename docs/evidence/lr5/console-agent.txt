@@ -1,0 +1,19 @@
+VERSHINA - LR5 AGENT
+$ docker ps --filter name=teamcity
+vershina-teamcity-agent | Up 11 minutes
+vershina-teamcity | Up About an hour
+$ approved agent mounts (paths and modes only)
+/opt/buildagent/temp -> /opt/buildagent/temp RW=true
+/opt/buildagent/tools -> /opt/buildagent/tools RW=true
+/srv/teamcity/agent-conf -> /data/teamcity_agent/conf RW=true
+/var/lib/docker/volumes/993522a5d17ad919c65e14b32ee57a5e0f5b2263151fcc87deb784d35b9140de/_data -> /var/lib/docker RW=true
+/home/lab/.docker/config.json -> /home/buildagent/.docker/config.json RW=false
+/opt/buildagent/work -> /opt/buildagent/work RW=true
+/var/lib/docker/volumes/135d911e6aa0e2322f607a62b8ce027ef970c5fdedeabf02dcdc0b177f41cb9f/_data -> /opt/buildagent/logs RW=true
+/opt/buildagent/system -> /opt/buildagent/system RW=true
+/opt/buildagent/plugins -> /opt/buildagent/plugins RW=true
+/var/run/docker.sock -> /var/run/docker.sock RW=true
+/srv/teamcity/deploy -> /run/vershina-deploy RW=false
+
+$ agent runtime user
+uid=1000(buildagent) gid=1000(buildagent) groups=1000(buildagent),114,999(docker)

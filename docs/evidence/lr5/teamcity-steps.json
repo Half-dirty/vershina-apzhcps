@@ -1,0 +1,49 @@
+{
+  "count": 2,
+  "step": [
+    {
+      "id": "RUNNER_1",
+      "name": "Docker → PostgreSQL-тесты → публикация dev/prod",
+      "type": "simpleRunner",
+      "properties": {
+        "count": 3,
+        "property": [
+          {
+            "name": "script.content",
+            "value": "sh ci/build.sh"
+          },
+          {
+            "name": "teamcity.step.mode",
+            "value": "default"
+          },
+          {
+            "name": "use.custom.script",
+            "value": "true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RUNNER_2",
+      "name": "Доставка dev на STAGE",
+      "type": "simpleRunner",
+      "properties": {
+        "count": 3,
+        "property": [
+          {
+            "name": "script.content",
+            "value": "case \"$BUILD_BRANCH\" in dev|refs/heads/dev|'<default>') sh ci/deploy-stage.sh ;; *) echo \"STAGE delivery skipped for this branch\" ;; esac"
+          },
+          {
+            "name": "teamcity.step.mode",
+            "value": "default"
+          },
+          {
+            "name": "use.custom.script",
+            "value": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

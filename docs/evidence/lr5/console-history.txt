@@ -1,0 +1,18 @@
+VERSHINA - LR5 HISTORY
+From github.com:Half-dirty/vershina-apzhcps
+   1e1e2af..fe8a0b1  dev            -> origin/dev
+ * [new branch]      feature/group-period-filter -> origin/feature/group-period-filter
+ * [new branch]      fix/lr4-buildx -> origin/fix/lr4-buildx
+ * [new branch]      prod           -> origin/prod
+$ git log --graph --oneline origin/dev -n 7 (checkout unchanged)
+*   fe8a0b1 (origin/dev, origin/HEAD) Merge PR #2: фильтр периода и ограниченная доставка STAGE
+|\  
+| * 80fc774 (origin/feature/group-period-filter) Prepare restricted STAGE delivery receiver and validate its protocol
+| * 81d63ab Add F7 group period filter with inclusive dates and HTTP acceptance tests
+|/  
+* 8e7ef7e Complete verified LR4 report and record dev/prod publications
+*   196ecf7 (origin/prod) Merge PR #1: исправить служебный каталог Buildx
+|\  
+| * d00684a (origin/fix/lr4-buildx) Fix writable Buildx metadata while preserving read-only registry credentials
+|/  
+* 7ad8444 Add portable lab setup, submission checklist and verified CI preflight
