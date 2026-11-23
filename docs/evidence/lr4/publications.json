@@ -1,0 +1,16 @@
+[
+  {
+    "build": 4,
+    "branch": "dev",
+    "digest": "sha256:301941640c438a6561347393c60fe17b61a6a50c8da9c75c43e20cd8c9ded453",
+    "image": "nkuznetsov241326/vershina:dev",
+    "immutable_tag": "ci-4-196ecf77752051560e6d2da7ada127b99260187d"
+  },
+  {
+    "build": 5,
+    "branch": "prod",
+    "digest": "sha256:298f09a9486db212379ad2784d5c0b9d8f9046c3372183a42a8ac7a0ae6c0630",
+    "image": "nkuznetsov241326/vershina:prod",
+    "immutable_tag": "ci-5-196ecf77752051560e6d2da7ada127b99260187d"
+  }
+]

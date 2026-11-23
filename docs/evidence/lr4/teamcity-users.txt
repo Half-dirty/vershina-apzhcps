@@ -1,0 +1,9 @@
+VERSHINA TEST - LR4 USERS
+$ TeamCity REST GET /app/rest/users (public fields only)
+1 | admin | 
+2 | nikita | Кузнецов Никита Владимирович
+allowGuest: False
+perProjectPermissions: False
+buildAuthenticationMode: strict
+One operator; separate administration and personal accounts.
+Simple authorization mode preserved; no public guest access.

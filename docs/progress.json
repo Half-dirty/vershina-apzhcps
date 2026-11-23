@@ -32,13 +32,14 @@
   "LR2": "Выполнено и проверено: три VMware ВМ Ubuntu, 6 направлений ping, удалённый Git, прототип на всех стендах, отчёт 9 страниц; зачёт преподавателем не заявляется",
   "F7": "Фильтр периода групп оставлен изменением ЛР5; исходный список есть",
   "remaining": [
-    "ЛР4: настройка сборок и отчёт",
     "ЛР5–ЛР8: реализация и отчёты",
     "Способ зачёта индивидуального LR5.5"
   ],
   "repository": "https://github.com/Half-dirty/vershina-apzhcps",
   "LR2_evidence": "docs/evidence/lr2",
   "LR3": "Выполнено: Docker и Compose на трёх ВМ; единый образ, PostgreSQL, сохранность записи ID 7 после пересоздания; отчёт 12 страниц",
-  "LR4": "Образ lr3 загружен в закрытый Docker Hub; TeamCity и агент запущены на TEST, настройка ещё не завершена",
-  "LR3_evidence": "docs/evidence/lr3"
+  "LR4": "Выполнено: TeamCity, один личный пользователь, VCS всех веток; fix №2, dev №4, prod №5 успешны; Docker Hub dev/prod; отчёт 13 страниц",
+  "LR3_evidence": "docs/evidence/lr3",
+  "LR4_evidence": "docs/evidence/lr4",
+  "LR5": "Следующий этап: F7, feature PR и автоматическая доставка на STAGE"
 }

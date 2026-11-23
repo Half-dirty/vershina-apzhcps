@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "number": "1",
+    "status": "FAILURE",
+    "state": "finished",
+    "branchName": "dev",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/1",
+    "statusText": "Exit code 1 (Step: Docker → PostgreSQL-тесты → публикация dev/prod (Command Line)) (new)",
+    "startDate": "20261123T133426+0000",
+    "finishDate": "20261123T133450+0000",
+    "triggered": {
+      "type": "user"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "7ad8444b290ea0409c24631b6c34680b4b24e59d"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "number": "2",
+    "status": "SUCCESS",
+    "state": "finished",
+    "branchName": "fix/lr4-buildx",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/2",
+    "statusText": "Tests passed: 42",
+    "startDate": "20261123T133730+0000",
+    "finishDate": "20261123T133841+0000",
+    "triggered": {
+      "type": "vcs"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "d00684a39ae883a4bce3d0ff10cf842002a27892"
+        }
+      ]
+    },
+    "testOccurrences": {
+      "count": 42,
+      "failed": 0,
+      "passed": 42
+    }
+  },
+  {
+    "id": 3,
+    "number": "3",
+    "status": "UNKNOWN",
+    "state": "finished",
+    "branchName": "fix/lr4-buildx",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/3",
+    "statusText": "Canceled (Exit code 143 (Step: Docker → PostgreSQL-тесты → публикация dev/prod (Command Line)) (new))",
+    "startDate": "20261123T133844+0000",
+    "finishDate": "20261123T133856+0000",
+    "triggered": {
+      "type": "user"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "d00684a39ae883a4bce3d0ff10cf842002a27892"
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "number": "4",
+    "status": "SUCCESS",
+    "state": "finished",
+    "branchName": "dev",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/4",
+    "statusText": "Tests passed: 42",
+    "startDate": "20261123T134030+0000",
+    "finishDate": "20261123T134101+0000",
+    "triggered": {
+      "type": "vcs"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "196ecf77752051560e6d2da7ada127b99260187d"
+        }
+      ]
+    },
+    "testOccurrences": {
+      "count": 42,
+      "failed": 0,
+      "passed": 42
+    }
+  },
+  {
+    "id": 5,
+    "number": "5",
+    "status": "SUCCESS",
+    "state": "finished",
+    "branchName": "prod",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/5",
+    "statusText": "Tests passed: 42",
+    "startDate": "20261123T134426+0000",
+    "finishDate": "20261123T134457+0000",
+    "triggered": {
+      "type": "user"
+    },
+    "revisions": {
+      "revision": [
+        {
+          "version": "196ecf77752051560e6d2da7ada127b99260187d"
+        }
+      ]
+    },
+    "testOccurrences": {
+      "count": 42,
+      "failed": 0,
+      "passed": 42
+    }
+  }
+]

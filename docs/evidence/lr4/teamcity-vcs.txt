@@ -1,0 +1,11 @@
+VERSHINA TEST - LR4 VCS
+$ TeamCity REST GET /app/rest/vcs-roots/id:Vershina_Git
+ID: Vershina_Git
+Name: Half-dirty / vershina-apzhcps
+url: git@github.com:Half-dirty/vershina-apzhcps.git
+branch: refs/heads/dev
+teamcity:branchSpec: +:refs/heads/*
+authMethod: PRIVATE_KEY_FILE
+privateKeyPath: /run/vershina/repo-key
+ignoreKnownHosts: false
+GitHub deploy key: read-only; no private key value shown.
