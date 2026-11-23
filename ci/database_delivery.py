@@ -1,6 +1,6 @@
 """Fixed stand workflow; no arbitrary SSH, SQL, credentials or database export."""
 from pathlib import Path
-import hashlib,json,os,re,subprocess,sys
+import hashlib,json,os,re,subprocess,sys,time
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'infra/lr8'))
 from schema_tools import schema_hash
 
@@ -10,13 +10,15 @@ REPOSITORY='nkuznetsov241326/vershina'
 BASELINE='aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51'
 NOTE='5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e'
 
-def run(args):
-    process=subprocess.run(args,text=True,capture_output=True,check=False)
+def run(args,attempts=1):
+    for attempt in range(attempts):
+        process=subprocess.run(args,text=True,capture_output=True,check=False)
+        if process.returncode==0:return process.stdout.strip()
+        if attempt+1<attempts:time.sleep(2**attempt)
     if process.returncode:
         # The restricted receiver emits only a sanitized error. Never echo a
         # Docker or environment dump into CI output.
         raise RuntimeError('Database delivery command failed: '+process.stderr[-600:])
-    return process.stdout.strip()
 
 def remote(stand,request):
     address={'stage':'192.168.26.52','prod':'192.168.26.53'}[stand]
@@ -36,7 +38,7 @@ def identity():
 
 def transfer(stand,tag):
     image=REPOSITORY+':'+tag
-    run(['docker','pull',image])
+    run(['docker','pull',image],attempts=3)
     # Bash pipefail propagates failures from every part of the image stream.
     address={'stage':'192.168.26.52','prod':'192.168.26.53'}[stand]
     run(['bash','-o','pipefail','-c',
