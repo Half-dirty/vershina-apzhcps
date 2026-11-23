@@ -1,0 +1,24 @@
+VERSHINA - LR7 UNIT-INTEGRATION
+$ actual unit test source: date bounds, no database
+def test_date_bounds_include_whole_last_day():
+    start,stop=queries.date_bounds(date(2026,7,1),date(2026,7,1))
+    assert (stop-start).total_seconds()==86400
+
+def test_reversed_period_is_rejected():
+    with pytest.raises(ValueError):queries.date_bounds(date(2026,7,2),date(2026,7,1))
+
+def test_period_form_rejects_reversed_dates():
+    assert not PeriodForm({'first':'2026-07-02','last':'2026-07-01'}).is_valid()
+
+
+$ integration test source: ORM query and PostgreSQL
+def test_f9_unique_people_and_empty_mountain(data):
+    _,mountain,climber,group=data
+    group.ended_at=group.started_at+timedelta(hours=1);group.save()
+    second=AscentGroup.objects.create(name='Повтор',mountain=mountain,started_at=group.started_at,ended_at=group.ended_at)
+    for item in [group,second]:Membership.objects.create(group=item,climber=climber)
+    unused=Mountain.objects.create(name='Без восхождений',height=100,country='X',region='X')
+    result={m.pk:m.people for m in queries.mountain_totals()}
+    assert result[mountain.pk]==1 and result[unused.pk]==0
+
+

@@ -352,40 +352,45 @@
     "source": "Лабораторная работа 7.pdf",
     "page": 5,
     "requirement": "Выбрать библиотеку, либо фреймворк для тестирования ПО на выбранном для разработки стеке",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "pytest 9.2.0 + pytest-django 4.14.0, pinned requirements; isolated PostgreSQL, fixtures and JUnit"
   },
   {
     "id": "LR7.2",
     "source": "Лабораторная работа 7.pdf",
     "page": 5,
     "requirement": "Разработать набор юнит- и интеграционных тестов для разработанной части ПО, таким образом, чтобы тестирование покрывало от 40% функционала, описанного в техническом задании. В отчете описать каждый отдельный тест (опционально — с примером кода), в частности, описать, какой модуль (модули) тестируется, какой ожидаемый результат, какие данные используются для получения искомого результата.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "33 functions / 50 individual cases described with modules, inputs and expected results; direct coverage F1–F9 (9/9 functions, not line coverage)"
   },
   {
     "id": "LR7.3",
     "source": "Лабораторная работа 7.pdf",
     "page": 5,
     "requirement": "Добавить к разработанным конфигурациям сборки в TeamCity шаги, осуществляющие автоматическое тестирование разработанного кода (независимо от ветки, в которой код находится)",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "pytest in ci/build.sh for all branches; JUnit retained on failure; publication/delivery only after success"
   },
   {
     "id": "LR7.4",
     "source": "Лабораторная работа 7.pdf",
     "page": 5,
     "requirement": "Продемонстрировать хотя бы одно неуспешное прохождение теста (с заранее плохим кодом, не тестом) и по одному успешному прохождению шагов тестирования для одной FEATURE/FIX ветки, DEV-ветки и PROD-ветки",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Bad application F9 query, tests unchanged: №22 49 passed/1 failed; restored FEATURE №25, DEV №26 and PROD №27 each 50 passed"
   },
   {
     "id": "LR7.5",
     "source": "Лабораторная работа 7.pdf",
     "page": 5,
     "requirement": "Подготовить отчет по лабораторной работе (текстовый документ и скриншоты с описанием по вышеописанным пунктам).",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "DOCX/PDF report, 9 pages like reference, every page visually reviewed"
   },
   {
     "id": "LR8.1",

@@ -1,0 +1,226 @@
+[
+  {
+    "id": 22,
+    "number": "22",
+    "branchName": "feature/lr7-test-demo",
+    "status": "FAILURE",
+    "state": "finished",
+    "statusText": "Tests failed: 1 (1 new), passed: 49",
+    "startDate": "20261123T175058+0000",
+    "finishDate": "20261123T175119+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/22",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "b4d3c328e1c1201fa355a75b57504defc6699a60",
+          "vcsBranchName": "refs/heads/feature/lr7-test-demo",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T175058+0000"
+    },
+    "test_summary": {
+      "total": 50,
+      "failed": 1,
+      "passed": 49,
+      "failed_names": [
+        "test_f9_unique_people_and_empty_mountain"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "number": "23",
+    "branchName": "dev",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T175338+0000",
+    "finishDate": "20261123T175449+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/23",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "51a9b72af34c823e81374a7dc4a07e777c465ae2",
+          "vcsBranchName": "refs/heads/dev",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T175338+0000"
+    },
+    "test_summary": {
+      "total": 50,
+      "failed": 0,
+      "passed": 50,
+      "failed_names": []
+    }
+  },
+  {
+    "id": 24,
+    "number": "24",
+    "branchName": "feature/lr7-test-evidence",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T175449+0000",
+    "finishDate": "20261123T175510+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/24",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "e7b8ebb9fb2473c120742ace3309f6becc539cb5",
+          "vcsBranchName": "refs/heads/feature/lr7-test-evidence",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T175338+0000"
+    },
+    "test_summary": {
+      "total": 50,
+      "failed": 0,
+      "passed": 50,
+      "failed_names": []
+    }
+  },
+  {
+    "id": 25,
+    "number": "25",
+    "branchName": "feature/lr7-test-demo",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T175511+0000",
+    "finishDate": "20261123T175531+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/25",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "f8ad5012c85887550af2377c9ba3391c9687453f",
+          "vcsBranchName": "refs/heads/feature/lr7-test-demo",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T175458+0000"
+    },
+    "test_summary": {
+      "total": 50,
+      "failed": 0,
+      "passed": 50,
+      "failed_names": []
+    }
+  },
+  {
+    "id": 26,
+    "number": "26",
+    "branchName": "dev",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T175718+0000",
+    "finishDate": "20261123T175829+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/26",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "b418d7a27d5e340f816e183c1c6d0d6072f65e58",
+          "vcsBranchName": "refs/heads/dev",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T175718+0000"
+    },
+    "test_summary": {
+      "total": 50,
+      "failed": 0,
+      "passed": 50,
+      "failed_names": []
+    }
+  },
+  {
+    "id": 27,
+    "number": "27",
+    "branchName": "prod",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T175958+0000",
+    "finishDate": "20261123T180039+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/27",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "51facd16ad6bc3fe6d715865c9fe121f2a914b0c",
+          "vcsBranchName": "refs/heads/prod",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T175958+0000"
+    },
+    "test_summary": {
+      "total": 50,
+      "failed": 0,
+      "passed": 50,
+      "failed_names": []
+    }
+  }
+]
