@@ -183,7 +183,11 @@ class DatabaseDelivery:
                     '--env-file',env.name,'postgres:16')
                 created=True
                 for attempt in range(40):
-                    process=subprocess.run(['docker','exec',name,'pg_isready','-U','postgres','-d','restorecheck'],
+                    # Docker's entrypoint briefly starts a temporary bootstrap
+                    # server. pg_isready alone can accept that server just before
+                    # it shuts down. Wait for the final postgres process as PID 1.
+                    process=subprocess.run(['docker','exec',name,'sh','-c',
+                        'test "$(cat /proc/1/comm)" = postgres && pg_isready -U postgres -d restorecheck'],
                         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False)
                     if process.returncode==0:break
                     time.sleep(1)
@@ -192,7 +196,10 @@ class DatabaseDelivery:
                     process=subprocess.run(['docker','exec','-i',name,'pg_restore','-U','postgres','-d','restorecheck',
                         '--clean','--if-exists','--no-owner','--no-privileges','--exit-on-error'],
                         stdin=stream,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False)
-                if process.returncode:raise RuntimeError('Isolated database restore failed; production data not changed.')
+                if process.returncode:
+                    diagnostic=self.private/(self.stand.lower()+'-'+tag+'-restore-error.log')
+                    diagnostic.write_bytes(process.stdout+b'\n'+process.stderr);diagnostic.chmod(0o600)
+                    raise RuntimeError('Isolated database restore failed; private diagnostic retained; production data not changed.')
                 restored=self.fingerprint(name,'restorecheck')
                 if restored!=record['snapshot']:raise RuntimeError('Restored records differ from the backup snapshot.')
                 if schema_hash(self.dump(name,'restorecheck'))!=record['schema_before']:
