@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-23",
+  "author": "Кузнецов Никита Владимирович",
+  "group": "241-326",
+  "tests": 42,
+  "failures": 0,
+  "database": {
+    "django": "5.2.19",
+    "database_vendor": "postgresql",
+    "database_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "tests_report": ".local/tests-postgres.xml",
+    "stand": "LOCAL PostgreSQL container; not the three LR2 VMs"
+  },
+  "browser": {
+    "health": {
+      "project": "vershina",
+      "status": "ok",
+      "environment": "LOCAL",
+      "version": "0.1.0",
+      "database": "postgresql"
+    },
+    "browserChecks": [
+      "login",
+      "home",
+      "six mountains",
+      "edit rejection",
+      "mobile layout"
+    ],
+    "pageErrors": []
+  },
+  "LR1": "ТЗ подготовлено; утверждение преподавателем не заявляется",
+  "LR2": "Есть локальный прототип; три ВМ, удалённый Git и их сеть ещё не выполнены",
+  "F7": "Фильтр периода групп оставлен изменением ЛР5; исходный список есть",
+  "remaining": [
+    "ЛР2–ЛР8 на реальных стендах",
+    "Способ зачёта индивидуального LR5.5"
+  ]
+}

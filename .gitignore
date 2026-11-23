@@ -1,0 +1,12 @@
+.venv/
+.env
+.local/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+staticfiles/
+reports/runtime/
+*.sqlite3
+*.sqlite3-*
+.coverage
+

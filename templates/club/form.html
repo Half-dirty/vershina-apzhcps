@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}<a class="back" href="javascript:history.back()">← Назад</a><h1>{{ title }}</h1><form class="editor" method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Сохранить</button></form>{% endblock %}
+
