@@ -8,6 +8,7 @@
 <p>Показана история выбранной вершины. <a href="{% url 'groups' %}">Все вершины</a></p>
 {% endif %}
 <p>Выберите дни, с которыми пересекается восхождение. Обе даты включаются; без периода показываются все группы.</p>
+{% if mountain_error %}<p role="alert">{{ mountain_error }}</p>{% endif %}
 <form class="period" method="get">
   {% if selected_mountain %}<input type="hidden" name="mountain" value="{{ selected_mountain }}">{% endif %}
   {{ period_form.as_p }}
@@ -26,7 +27,7 @@
     <td>{{ item.members.all|length }} чел.</td>
   </tr>
   {% empty %}
-  <tr><td colspan="5">{% if period_form.errors %}Исправьте даты периода.{% elif period_form.is_bound %}За выбранный период восхождений не найдено.{% else %}Восхождений пока нет.{% endif %}</td></tr>
+  <tr><td colspan="5">{% if period_form.errors %}Исправьте параметры отбора.{% elif period_form.is_bound %}За выбранный период восхождений не найдено.{% else %}Восхождений пока нет.{% endif %}</td></tr>
   {% endfor %}
   </tbody>
 </table></div>

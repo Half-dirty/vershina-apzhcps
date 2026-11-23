@@ -12,9 +12,11 @@ case "$BUILD_BRANCH" in
     refs/heads/prod) BUILD_BRANCH=prod;;
 esac
 case "$BUILD_NUMBER" in *[!0-9]*|'') exit 2;; esac
+BUILD_ID=${BUILD_ID:-$BUILD_NUMBER}
+case "$BUILD_ID" in *[!0-9]*|'') exit 2;; esac
 case "$BUILD_REVISION" in *[!0-9a-f]*|'') exit 2;; esac
-image="nkuznetsov241326/vershina:ci-${BUILD_NUMBER}-${BUILD_REVISION}"
-prefix="vershina-ci-${BUILD_NUMBER}"
+image="nkuznetsov241326/vershina:ci-${BUILD_ID}-${BUILD_REVISION}"
+prefix="vershina-ci-${BUILD_ID}"
 temporary=$(mktemp -d)
 # Docker Hub credentials stay mounted read-only; Buildx writes only temporary
 # builder metadata into this independently writable directory.
