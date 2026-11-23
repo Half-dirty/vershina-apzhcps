@@ -1,0 +1,623 @@
+[
+  {
+    "id": "T01",
+    "test": "test_date_bounds_include_whole_last_day",
+    "file": "club/tests/test_rules.py",
+    "line": 20,
+    "kind": "UNIT",
+    "requirements": "F4, F7",
+    "data_and_modules": "date_bounds: обе даты 01.07.2026",
+    "expected": "Правая граница — начало следующего дня; длина интервала 86400 с.",
+    "instances": 1
+  },
+  {
+    "id": "T02",
+    "test": "test_reversed_period_is_rejected",
+    "file": "club/tests/test_rules.py",
+    "line": 24,
+    "kind": "UNIT",
+    "requirements": "F4, F7",
+    "data_and_modules": "date_bounds: 02.07.2026–01.07.2026",
+    "expected": "Обратный интервал отклоняется исключением ValueError.",
+    "instances": 1
+  },
+  {
+    "id": "T03",
+    "test": "test_period_form_rejects_reversed_dates",
+    "file": "club/tests/test_rules.py",
+    "line": 27,
+    "kind": "UNIT",
+    "requirements": "F4, F7",
+    "data_and_modules": "PeriodForm: обратный интервал 02.07–01.07",
+    "expected": "Форма невалидна, ошибочный период не используется в запросах.",
+    "instances": 1
+  },
+  {
+    "id": "T04",
+    "test": "test_create_mountain",
+    "file": "club/tests/test_rules.py",
+    "line": 30,
+    "kind": "INTEGRATION",
+    "requirements": "F2",
+    "data_and_modules": "save_mountain + PostgreSQL: новая гора, высота 500",
+    "expected": "Гора сохраняется, получает ID и правильную высоту.",
+    "instances": 1
+  },
+  {
+    "id": "T05",
+    "test": "test_invalid_height_fires_hook_and_persists_no_mountain",
+    "file": "club/tests/test_rules.py",
+    "line": 35,
+    "kind": "INTEGRATION",
+    "requirements": "F2, hook",
+    "data_and_modules": "save_mountain + Event: высота 0",
+    "expected": "Гора не создаётся; отказ сохраняется с кодом INVALID_INPUT.",
+    "instances": 1
+  },
+  {
+    "id": "T06",
+    "test": "test_unused_mountain_can_be_updated",
+    "file": "club/tests/test_rules.py",
+    "line": 42,
+    "kind": "INTEGRATION",
+    "requirements": "F3",
+    "data_and_modules": "save_mountain: гора без групп, новое имя и высота",
+    "expected": "Изменение сохраняется в БД.",
+    "instances": 1
+  },
+  {
+    "id": "T07",
+    "test": "test_used_mountain_cannot_be_updated_and_hook_is_called",
+    "file": "club/tests/test_rules.py",
+    "line": 49,
+    "kind": "INTEGRATION",
+    "requirements": "F3, hook",
+    "data_and_modules": "save_mountain: гора с группой; перехват сигнала",
+    "expected": "Изменение запрещено, имя сохранено, hook вызван один раз, событие MOUNTAIN_IN_USE.",
+    "instances": 1
+  },
+  {
+    "id": "T08",
+    "test": "test_add_member",
+    "file": "club/tests/test_rules.py",
+    "line": 59,
+    "kind": "INTEGRATION",
+    "requirements": "F5",
+    "data_and_modules": "add_member: существующий альпинист, открытая группа",
+    "expected": "В составе ровно указанный альпинист.",
+    "instances": 1
+  },
+  {
+    "id": "T09",
+    "test": "test_duplicate_member_rejected",
+    "file": "club/tests/test_rules.py",
+    "line": 64,
+    "kind": "INTEGRATION",
+    "requirements": "F5, hook",
+    "data_and_modules": "add_member: повторное включение того же участника",
+    "expected": "Повтор отклонён, участник один, событие DUPLICATE_MEMBER.",
+    "instances": 1
+  },
+  {
+    "id": "T10",
+    "test": "test_membership_unique_constraint",
+    "file": "club/tests/test_rules.py",
+    "line": 71,
+    "kind": "INTEGRATION",
+    "requirements": "F5",
+    "data_and_modules": "Membership: повторная пара group/climber напрямую в БД",
+    "expected": "Уникальное ограничение PostgreSQL вызывает IntegrityError.",
+    "instances": 1
+  },
+  {
+    "id": "T11",
+    "test": "test_empty_group_cannot_finish",
+    "file": "club/tests/test_rules.py",
+    "line": 76,
+    "kind": "INTEGRATION",
+    "requirements": "F8",
+    "data_and_modules": "finish_group: пустая группа, конец через сутки",
+    "expected": "Отказ, ended_at остаётся пустым.",
+    "instances": 1
+  },
+  {
+    "id": "T12",
+    "test": "test_invalid_finish_date_rolls_back",
+    "file": "club/tests/test_rules.py",
+    "line": 82,
+    "kind": "INTEGRATION",
+    "requirements": "F8, hook",
+    "data_and_modules": "finish_group: участник есть, конец за секунду до начала",
+    "expected": "Отказ и откат ended_at, событие INVALID_DATES.",
+    "instances": 1
+  },
+  {
+    "id": "T13",
+    "test": "test_finish_freezes_membership",
+    "file": "club/tests/test_rules.py",
+    "line": 90,
+    "kind": "INTEGRATION",
+    "requirements": "F5, F8",
+    "data_and_modules": "Завершение группы с участником, затем попытка добавить второго",
+    "expected": "Состав завершённой группы не меняется, участник остаётся один.",
+    "instances": 1
+  },
+  {
+    "id": "T14",
+    "test": "test_f4_people_unique_across_overlapping_ascents",
+    "file": "club/tests/test_rules.py",
+    "line": 98,
+    "kind": "INTEGRATION",
+    "requirements": "F4",
+    "data_and_modules": "climbers_in_period: один человек в двух пересекающихся выходах",
+    "expected": "Человек возвращается один раз; дубликатов нет.",
+    "instances": 1
+  },
+  {
+    "id": "T15",
+    "test": "test_overlap_includes_end_boundary_and_excludes_next_day",
+    "file": "club/tests/test_rules.py",
+    "line": 105,
+    "kind": "INTEGRATION",
+    "requirements": "F4",
+    "data_and_modules": "overlapping_groups: конец 03.07 00:00, другая группа начинает 04.07",
+    "expected": "Граничное пересечение 03.07 включено, следующий день исключён.",
+    "instances": 1
+  },
+  {
+    "id": "T16",
+    "test": "test_f6_repeated_ascents_and_zero_pairs",
+    "file": "club/tests/test_rules.py",
+    "line": 112,
+    "kind": "INTEGRATION",
+    "requirements": "F6",
+    "data_and_modules": "climber_mountain_counts: два завершённых выхода и свободная гора",
+    "expected": "Для пары участник/использованная гора — 2; для свободной горы — 0.",
+    "instances": 1
+  },
+  {
+    "id": "T17",
+    "test": "test_f9_unique_people_and_empty_mountain",
+    "file": "club/tests/test_rules.py",
+    "line": 121,
+    "kind": "INTEGRATION",
+    "requirements": "F9",
+    "data_and_modules": "mountain_totals: один человек в двух завершённых группах, свободная гора",
+    "expected": "Уникальных людей на первой горе — 1; на свободной — 0.",
+    "instances": 1
+  },
+  {
+    "id": "T18",
+    "test": "test_active_ascent_not_in_completed_statistics",
+    "file": "club/tests/test_rules.py",
+    "line": 130,
+    "kind": "INTEGRATION",
+    "requirements": "F6, F9",
+    "data_and_modules": "mountain_totals: участник только в открытой группе",
+    "expected": "Незавершённое восхождение не увеличивает итог посещения горы.",
+    "instances": 1
+  },
+  {
+    "id": "T19.1",
+    "test": "test_pages_require_login",
+    "file": "club/tests/test_rules.py",
+    "line": 136,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация",
+    "data_and_modules": "HTTP Client без входа: GET route=home",
+    "expected": "HTTP 302 на /login/",
+    "instances": 1,
+    "parameters": {
+      "route": "home"
+    }
+  },
+  {
+    "id": "T19.2",
+    "test": "test_pages_require_login",
+    "file": "club/tests/test_rules.py",
+    "line": 136,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация",
+    "data_and_modules": "HTTP Client без входа: GET route=mountains",
+    "expected": "HTTP 302 на /login/",
+    "instances": 1,
+    "parameters": {
+      "route": "mountains"
+    }
+  },
+  {
+    "id": "T19.3",
+    "test": "test_pages_require_login",
+    "file": "club/tests/test_rules.py",
+    "line": 136,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация",
+    "data_and_modules": "HTTP Client без входа: GET route=climbers",
+    "expected": "HTTP 302 на /login/",
+    "instances": 1,
+    "parameters": {
+      "route": "climbers"
+    }
+  },
+  {
+    "id": "T19.4",
+    "test": "test_pages_require_login",
+    "file": "club/tests/test_rules.py",
+    "line": 136,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация",
+    "data_and_modules": "HTTP Client без входа: GET route=groups",
+    "expected": "HTTP 302 на /login/",
+    "instances": 1,
+    "parameters": {
+      "route": "groups"
+    }
+  },
+  {
+    "id": "T19.5",
+    "test": "test_pages_require_login",
+    "file": "club/tests/test_rules.py",
+    "line": 136,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация",
+    "data_and_modules": "HTTP Client без входа: GET route=group_new",
+    "expected": "HTTP 302 на /login/",
+    "instances": 1,
+    "parameters": {
+      "route": "group_new"
+    }
+  },
+  {
+    "id": "T19.6",
+    "test": "test_pages_require_login",
+    "file": "club/tests/test_rules.py",
+    "line": 136,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация",
+    "data_and_modules": "HTTP Client без входа: GET route=reports",
+    "expected": "HTTP 302 на /login/",
+    "instances": 1,
+    "parameters": {
+      "route": "reports"
+    }
+  },
+  {
+    "id": "T19.7",
+    "test": "test_pages_require_login",
+    "file": "club/tests/test_rules.py",
+    "line": 136,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация",
+    "data_and_modules": "HTTP Client без входа: GET route=journal",
+    "expected": "HTTP 302 на /login/",
+    "instances": 1,
+    "parameters": {
+      "route": "journal"
+    }
+  },
+  {
+    "id": "T20",
+    "test": "test_unauthorized_post_cannot_create_record",
+    "file": "club/tests/test_rules.py",
+    "line": 140,
+    "kind": "INTEGRATION",
+    "requirements": "Авторизация, F2",
+    "data_and_modules": "HTTP POST создания горы без входа",
+    "expected": "Перенаправление 302; в БД не появилось гор.",
+    "instances": 1
+  },
+  {
+    "id": "T21",
+    "test": "test_server_rejects_direct_update_of_used_mountain",
+    "file": "club/tests/test_rules.py",
+    "line": 144,
+    "kind": "INTEGRATION",
+    "requirements": "F3, hook",
+    "data_and_modules": "Прямой HTTP POST изменения горы с группой от вошедшего сотрудника",
+    "expected": "Форма отвечает 200 с отказом; имя не изменено, событие MOUNTAIN_IN_USE.",
+    "instances": 1
+  },
+  {
+    "id": "T22",
+    "test": "test_invalid_form_records_hook_event",
+    "file": "club/tests/test_rules.py",
+    "line": 152,
+    "kind": "INTEGRATION",
+    "requirements": "F2, hook",
+    "data_and_modules": "HTTP POST создания горы: пустое имя, высота 0",
+    "expected": "Форма отвечает 200 с ошибкой; зарегистрировано INVALID_INPUT.",
+    "instances": 1
+  },
+  {
+    "id": "T23",
+    "test": "test_f1_history_chronological",
+    "file": "club/tests/test_rules.py",
+    "line": 157,
+    "kind": "INTEGRATION",
+    "requirements": "F1",
+    "data_and_modules": "HTTP GET истории горы: ранняя и поздняя группы",
+    "expected": "В контексте ответа сначала ранняя, затем поздняя группа.",
+    "instances": 1
+  },
+  {
+    "id": "T24.1",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=home",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "home"
+    }
+  },
+  {
+    "id": "T24.2",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=mountains",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "mountains"
+    }
+  },
+  {
+    "id": "T24.3",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=climbers",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "climbers"
+    }
+  },
+  {
+    "id": "T24.4",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=groups",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "groups"
+    }
+  },
+  {
+    "id": "T24.5",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=reports",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "reports"
+    }
+  },
+  {
+    "id": "T24.6",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=journal",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "journal"
+    }
+  },
+  {
+    "id": "T24.7",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=group_new",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "group_new"
+    }
+  },
+  {
+    "id": "T24.8",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=climber_new",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "climber_new"
+    }
+  },
+  {
+    "id": "T24.9",
+    "test": "test_pages_render_for_authenticated_user",
+    "file": "club/tests/test_rules.py",
+    "line": 164,
+    "kind": "INTEGRATION",
+    "requirements": "Интерфейс",
+    "data_and_modules": "HTTP Client после входа: GET route=mountain_new",
+    "expected": "HTTP 200; страница отрисована",
+    "instances": 1,
+    "parameters": {
+      "route": "mountain_new"
+    }
+  },
+  {
+    "id": "T25",
+    "test": "test_create_group_through_http",
+    "file": "club/tests/test_rules.py",
+    "line": 168,
+    "kind": "INTEGRATION",
+    "requirements": "F8",
+    "data_and_modules": "HTTP POST новой группы с горой и началом 01.08.2026 09:00",
+    "expected": "Перенаправление 302; новая группа найдена в PostgreSQL.",
+    "instances": 1
+  },
+  {
+    "id": "T26",
+    "test": "test_health_reports_environment_and_database",
+    "file": "club/tests/test_rules.py",
+    "line": 173,
+    "kind": "INTEGRATION",
+    "requirements": "Работоспособность",
+    "data_and_modules": "GET /health/ при доступной тестовой базе",
+    "expected": "JSON содержит status=ok.",
+    "instances": 1
+  },
+  {
+    "id": "T27",
+    "test": "test_logout_requires_post",
+    "file": "club/tests/test_rules.py",
+    "line": 176,
+    "kind": "INTEGRATION",
+    "requirements": "Выход из кабинета",
+    "data_and_modules": "GET и POST logout после авторизации",
+    "expected": "GET запрещён (405), POST завершает сеанс с перенаправлением 302.",
+    "instances": 1
+  },
+  {
+    "id": "T28",
+    "test": "test_csrf_protection",
+    "file": "club/tests/test_rules.py",
+    "line": 181,
+    "kind": "INTEGRATION",
+    "requirements": "Защита форм",
+    "data_and_modules": "Django Client с enforce_csrf_checks, POST без CSRF токена",
+    "expected": "Создание альпиниста отклонено с HTTP 403.",
+    "instances": 1
+  },
+  {
+    "id": "T29",
+    "test": "test_f7_inclusive_day_and_open_ascent",
+    "file": "club/tests/test_period_filter.py",
+    "line": 22,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: GET /groups за 03.07.2026; закрытая на границе, открытая, будущая и другая вершина",
+    "expected": "HTTP 200; три пересекающиеся группы, будущая исключена",
+    "instances": 1
+  },
+  {
+    "id": "T30",
+    "test": "test_f7_period_intersects_selected_mountain",
+    "file": "club/tests/test_period_filter.py",
+    "line": 29,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: тот же день и ID выбранной горы; groups + overlapping_groups + PostgreSQL",
+    "expected": "Две группы этой горы; ID и скрытое поле mountain сохранены",
+    "instances": 1
+  },
+  {
+    "id": "T31.1",
+    "test": "test_f7_invalid_period_does_not_show_unfiltered_history",
+    "file": "club/tests/test_period_filter.py",
+    "line": 42,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "groups + PeriodForm + Event: {\"first\": \"2026-07-04\", \"last\": \"2026-07-03\"}",
+    "expected": "Для каждого: HTTP 200, ошибка формы, пустой результат и Event INVALID_INPUT",
+    "instances": 1,
+    "parameters": {
+      "values": {
+        "first": "2026-07-04",
+        "last": "2026-07-03"
+      }
+    }
+  },
+  {
+    "id": "T31.2",
+    "test": "test_f7_invalid_period_does_not_show_unfiltered_history",
+    "file": "club/tests/test_period_filter.py",
+    "line": 42,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "groups + PeriodForm + Event: {\"first\": \"2026-07-03\"}",
+    "expected": "Для каждого: HTTP 200, ошибка формы, пустой результат и Event INVALID_INPUT",
+    "instances": 1,
+    "parameters": {
+      "values": {
+        "first": "2026-07-03"
+      }
+    }
+  },
+  {
+    "id": "T31.3",
+    "test": "test_f7_invalid_period_does_not_show_unfiltered_history",
+    "file": "club/tests/test_period_filter.py",
+    "line": 42,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "groups + PeriodForm + Event: {\"first\": \"2026-07-03\", \"last\": \"not-a-date\"}",
+    "expected": "Для каждого: HTTP 200, ошибка формы, пустой результат и Event INVALID_INPUT",
+    "instances": 1,
+    "parameters": {
+      "values": {
+        "first": "2026-07-03",
+        "last": "not-a-date"
+      }
+    }
+  },
+  {
+    "id": "T31.4",
+    "test": "test_f7_invalid_period_does_not_show_unfiltered_history",
+    "file": "club/tests/test_period_filter.py",
+    "line": 42,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "groups + PeriodForm + Event: {\"first\": \"9999-12-31\", \"last\": \"9999-12-31\"}",
+    "expected": "Для каждого: HTTP 200, ошибка формы, пустой результат и Event INVALID_INPUT",
+    "instances": 1,
+    "parameters": {
+      "values": {
+        "first": "9999-12-31",
+        "last": "9999-12-31"
+      }
+    }
+  },
+  {
+    "id": "T32",
+    "test": "test_f7_blank_period_restores_full_history",
+    "file": "club/tests/test_period_filter.py",
+    "line": 48,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: GET с first=last=\"\"; четыре группы PostgreSQL",
+    "expected": "Форма не связана с периодом; возвращены все четыре группы",
+    "instances": 1
+  },
+  {
+    "id": "T33",
+    "test": "test_f7_empty_result_has_clear_message",
+    "file": "club/tests/test_period_filter.py",
+    "line": 53,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: GET за 01.01.2020, когда восхождений нет",
+    "expected": "Пустой результат и понятное сообщение об отсутствии восхождений",
+    "instances": 1
+  }
+]

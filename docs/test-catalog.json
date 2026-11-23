@@ -361,5 +361,115 @@
     "data_and_modules": "F7: GET за 01.01.2020, когда восхождений нет",
     "expected": "Пустой результат и понятное сообщение об отсутствии восхождений",
     "instances": 1
+  },
+  {
+    "id": "T34",
+    "test": "test_note_saves_for_open_group",
+    "file": "club/tests/test_group_note.py",
+    "line": 15,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 note",
+    "data_and_modules": "POST note открытой группе без участников",
+    "expected": "Примечание сохранено; группа открыта, состав пуст",
+    "instances": 1
+  },
+  {
+    "id": "T35",
+    "test": "test_note_is_optional_and_editable_for_closed_group",
+    "file": "club/tests/test_group_note.py",
+    "line": 21,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 note / F5",
+    "data_and_modules": "Завершённая группа с участником, исходное note=NULL",
+    "expected": "Примечание изменено, завершение и состав сохранены",
+    "instances": 1
+  },
+  {
+    "id": "T36",
+    "test": "test_note_can_be_cleared",
+    "file": "club/tests/test_group_note.py",
+    "line": 31,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 note",
+    "data_and_modules": "Существующее примечание, POST пустого значения",
+    "expected": "note становится NULL",
+    "instances": 1
+  },
+  {
+    "id": "T37",
+    "test": "test_invalid_note_keeps_existing_data_and_records_rejection",
+    "file": "club/tests/test_group_note.py",
+    "line": 37,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 note / hook",
+    "data_and_modules": "1001 символ вместо сохранённого примечания",
+    "expected": "HTTP 200 и ошибка; старое значение сохранено, INVALID_INPUT",
+    "instances": 1
+  },
+  {
+    "id": "T38",
+    "test": "test_phone_optional_existing_record",
+    "file": "club/tests/test_climber_phone.py",
+    "line": 11,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 phone",
+    "data_and_modules": "Исходный альпинист без телефона, GET списка",
+    "expected": "NULL допустим; HTTP 200, поле телефона доступно",
+    "instances": 1
+  },
+  {
+    "id": "T39",
+    "test": "test_phone_saved_without_replacing_person",
+    "file": "club/tests/test_climber_phone.py",
+    "line": 16,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 phone",
+    "data_and_modules": "Редактирование существующего ID, вымышленный номер +7 (000) 000-00-00",
+    "expected": "Телефон сохранён; прежние ФИО/адрес и количество записей сохранены",
+    "instances": 1
+  },
+  {
+    "id": "T40",
+    "test": "test_phone_cleared_to_null",
+    "file": "club/tests/test_climber_phone.py",
+    "line": 24,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 phone",
+    "data_and_modules": "POST пустого телефона вместо существующего",
+    "expected": "Телефон становится NULL, успешный redirect",
+    "instances": 1
+  },
+  {
+    "id": "T41",
+    "test": "test_invalid_phone_preserves_record_and_logs_rejection",
+    "file": "club/tests/test_climber_phone.py",
+    "line": 31,
+    "kind": "INTEGRATION",
+    "requirements": "ЛР8 phone / hook",
+    "data_and_modules": "Некорректный not-a-phone и нежелательное новое ФИО",
+    "expected": "Ошибка формы; прежняя запись сохранена, INVALID_INPUT",
+    "instances": 1
+  },
+  {
+    "id": "T42",
+    "test": "test_invalid_mountain_filter_returns_form_error",
+    "file": "club/tests/test_period_filter.py",
+    "line": 59,
+    "kind": "INTEGRATION",
+    "requirements": "F1, F7 / hook",
+    "data_and_modules": "Четыре неверных mountain: ², слишком большой ID, -1, mountain",
+    "expected": "HTTP 200; понятная ошибка, пустой результат и INVALID_INPUT",
+    "instances": 4
+  },
+  {
+    "id": "T43",
+    "test": "test_f4_last_calendar_date_is_rejected_without_server_error",
+    "file": "club/tests/test_period_filter.py",
+    "line": 65,
+    "kind": "INTEGRATION",
+    "requirements": "F4 / hook",
+    "data_and_modules": "Интервал 9999-12-31–9999-12-31",
+    "expected": "Ошибка формы вместо 500; люди не показаны, INVALID_INPUT",
+    "instances": 1
   }
 ]

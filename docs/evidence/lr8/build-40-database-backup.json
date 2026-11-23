@@ -1,0 +1,34 @@
+{
+  "stand": "PROD",
+  "tag": "ci-40-d1ed0eba2a01d21aec0b5d72ff9edaf6be1fb080",
+  "revision": "d1ed0eba2a01d21aec0b5d72ff9edaf6be1fb080",
+  "created_utc": "20261123T192244Z",
+  "file": "prod-ci-40-d1ed0eba2a01d21aec0b5d72ff9edaf6be1fb080-20261123T192244Z.dump",
+  "bytes": 39087,
+  "sha256": "026edc4fb47de84e4d1ba6d45c3a69bdcc6c3ce271e5803e7c00493c6da9eaee",
+  "schema_before": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+  "target_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "business_before": {
+    "base": {
+      "club_mountain": {
+        "count": 6,
+        "sha256": "309408083e5ac1061a9373ac5724684b24bbab08799d83d124c511ab6cf64bd4"
+      },
+      "club_climber": {
+        "count": 10,
+        "sha256": "6aa13777d7d958a809fff06852b8d50a1842c337d7b2b3315e35666c76254bfb"
+      },
+      "club_ascentgroup": {
+        "count": 8,
+        "sha256": "0d8d1e622c63369297983392bd3d574333916113212e1dcaf636d160b4f038c1"
+      },
+      "club_membership": {
+        "count": 24,
+        "sha256": "eb276f6e99fbad0054b08d03b067b0a7085abdeb49c836cc1bf8a2022d349ac2"
+      }
+    },
+    "optional": {}
+  },
+  "verified": false,
+  "snapshot_sha256": "0e0251e757671ae0edc13625bd52558de7a5d86ed036619f9884a3dd41bacb58"
+}

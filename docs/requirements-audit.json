@@ -397,119 +397,134 @@
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Создать в репозитории проекта директорию для хранения актуальной схемы базы данных.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "schema/current.sql, baseline-lr3.sql, note-v1.sql and phone-v2.sql in Git"
   },
   {
     "id": "LR8.2",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Провести анализ существующих инструментов статического анализа безопасности SQL-кода, выбрать наиболее удобное, по мнению команды, средство, обосновать выбор.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "pgspot/Semgrep/SQLFluff comparison; real pgspot 0.9.4 pinned with pglast hashes"
   },
   {
     "id": "LR8.3",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Добавить в CI/CD пайплайны для всех веток шаг, осуществляющий проверку безопасности SQL файлов",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Mandatory pgspot before build; feature/dev and separate prod configuration; JSON warnings retained"
   },
   {
     "id": "LR8.4",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Внести изменение в код ПО и базу данных, таким образом, изменив актуальную схему БД.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Nullable group note and 0002; 4 HTTP checks, successful TEST image 31"
   },
   {
     "id": "LR8.5",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Выгрузить при помощи штатных средств СУБД актуальную схему БД и сохранить ее в созданной директории, добавить ее к проекту и зафисксировать изменение коммитом.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Real native TEST pg_dump; note target dd8b14a, phone target b1a3899"
   },
   {
     "id": "LR8.6",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "После успешного тестирования нового функционала на TEST-стенде, вручную внести изменения в схему БД на STAGE-стенде перед развертыванием обновления.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Actual manual STAGE DDL before app 0.4; live historical console shows note with old app 0.3"
   },
   {
     "id": "LR8.7",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Развернуть обновление на STAGE-стенде (при помощи коммита в DEV- ветку).",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "PR8 -> DEV build 34 -> actual STAGE 0.4.0+e692f30"
   },
   {
     "id": "LR8.8",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Проверить корректную работу примененной схемы БД и нового обновления приложения.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Real TEST/STAGE browser note persistence, unchanged roster and mobile checks"
   },
   {
     "id": "LR8.9",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Провести анализ существующих инструментов автоматизации миграции схемы БД в CI/CD пайплайне, выбрать наиболее удобное, по мнению команды, средство, обосновать выбор.",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Django migrations chosen against Flyway and Liquibase with official sources"
   },
   {
     "id": "LR8.10",
     "source": "Лабораторная работа 8.pdf",
     "page": 4,
     "requirement": "Внедрить в CI/CD пайплайн для DEV-ветки шаг(и), осуществляющий автоматическое развертывание новой схемы БД на STAGE-сервере путем предварительной сверки схем БД на TEST-сервере и STAGE-сервере",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "DEV controller compares actual TEST/STAGE with exact committed target; drift refusal and verified backup required"
   },
   {
     "id": "LR8.11",
     "source": "Лабораторная работа 8.pdf",
     "page": 5,
     "requirement": "Протестировать работу нового шага в пайплайне путем изменения схемы БД и созданием коммита в DEV-ветке, убедиться, что схемы БД идентичны",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "DEV ID39 applied 0003 phone; real schema hash equals TEST; browser/data preservation verified"
   },
   {
     "id": "LR8.12",
     "source": "Лабораторная работа 8.pdf",
     "page": 5,
     "requirement": "Создать отдельный пайплайн, идентичный пайплайну для DEV-ветки, но осуществляющий доставку и развертывание на PROD-сервере. Схема БД в данном случае применяется для соответствия STAGE-серверу",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Separate Vershina_Production, eight gates/steps; successful global build ID 44; PROD schema equals actual STAGE"
   },
   {
     "id": "LR8.13",
     "source": "Лабораторная работа 8.pdf",
     "page": 5,
     "requirement": "В созданный пайплайн добавить шаг, осуществляющий резервное копирование информации из БД перед внесением изменений",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "Full pg_dump -Fc before PROD DDL, private mode 600, SHA256/size receipt"
   },
   {
     "id": "LR8.14",
     "source": "Лабораторная работа 8.pdf",
     "page": 5,
     "requirement": "Проверить работу нового пайплайна, продемонстрировать успешное сохранение резервной копии БД",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "PROD ID44: actual isolated restore verified schema, all table data and sequences before 0002+0003/deploy"
   },
   {
     "id": "LR8.15",
     "source": "Лабораторная работа 8.pdf",
     "page": 5,
     "requirement": "Подготовить отчет по лабораторной работе (текстовый документ и скриншоты с описанием по вышеописанным пунктам).",
-    "status": "Предстоит",
-    "adaptation": "Без изменения технического требования"
+    "status": "Выполнено",
+    "adaptation": "Без изменения технического требования",
+    "evidence": "DOCX/PDF report, 20 pages like reference; every page visually reviewed"
   }
 ]

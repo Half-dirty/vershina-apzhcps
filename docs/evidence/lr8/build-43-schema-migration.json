@@ -1,0 +1,12 @@
+{
+  "stand": "STAGE",
+  "revision": "4e6df981edc05cef6a6a8f7638d5b7cd9836e9db",
+  "schema_before": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "schema_after": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "target_schema": "e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5",
+  "approved_migrations": [],
+  "backup_sha256": "48fbfb0cf143f990827e4db34d6c1c0ed2a41615bb680f26c85075829c76990c",
+  "verified_backup": true,
+  "business_records_preserved": true,
+  "database_volume_removed": false
+}

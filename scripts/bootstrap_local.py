@@ -26,7 +26,7 @@ user_model=get_user_model()
 if not user_model.objects.filter(username='nikita').exists():
     password=secrets.token_urlsafe(18)
     user_model.objects.create_user(username='nikita',password=password)
-    (local/'access.txt').write_text('Локальный кабинет Вершина\nАдрес: http://127.0.0.1:8879\nЛогин: nikita\nПароль: '+password+'\n',encoding='utf-8')
+    (local/'access.txt').write_text('Локальный кабинет Вершина\nАдрес: http://127.0.0.1:8882\nЛогин: nikita\nПароль: '+password+'\n',encoding='utf-8')
 if not Mountain.objects.exists():
     subprocess.run([sys.executable,'manage.py','seed_demo'],check=True)
 print('Local preview initialized. Login data is in .local/access.txt (not tracked by Git).')

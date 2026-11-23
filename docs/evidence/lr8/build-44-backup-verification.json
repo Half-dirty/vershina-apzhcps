@@ -1,0 +1,25 @@
+{
+  "stand": "PROD",
+  "tag": "ci-44-ffac739c27a852441cd614e2830b1774a5962d0f",
+  "backup_sha256": "051046401c0d42ba2afde4d22db96861706a1c5744007e8ca2f45895c79c3914",
+  "bytes": 39087,
+  "verified_by_isolated_restore": true,
+  "all_table_counts": {
+    "auth_group": 0,
+    "auth_group_permissions": 0,
+    "auth_permission": 40,
+    "auth_user": 1,
+    "auth_user_groups": 0,
+    "auth_user_user_permissions": 0,
+    "club_ascentgroup": 8,
+    "club_climber": 10,
+    "club_event": 0,
+    "club_membership": 24,
+    "club_mountain": 6,
+    "django_content_type": 10,
+    "django_migrations": 16,
+    "django_session": 1
+  },
+  "snapshot_sha256": "0e0251e757671ae0edc13625bd52558de7a5d86ed036619f9884a3dd41bacb58",
+  "host_ports_published": false
+}

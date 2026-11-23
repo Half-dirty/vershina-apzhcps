@@ -1,0 +1,30 @@
+VERSHINA - LR8 SQL-RESULT - TEST
+$ saved real TeamCity pgspot artifact; SQL is not executed
+Scanner: pgspot
+Files: 13 ; failed: False
+db/schema/0001_initial.sql
+ errors: 0 warnings: 3 unknown: 0
+docs/evidence/lr8/prod-baseline.sql
+ errors: 0 warnings: 3 unknown: 0
+docs/evidence/lr8/stage-baseline.sql
+ errors: 0 warnings: 3 unknown: 0
+docs/evidence/lr8/stage-manual-note-schema.sql
+ errors: 0 warnings: 3 unknown: 0
+docs/evidence/lr8/test-baseline.sql
+ errors: 0 warnings: 3 unknown: 0
+docs/evidence/lr8/test-note-schema.sql
+ errors: 0 warnings: 3 unknown: 0
+docs/evidence/lr8/test-phone-schema.sql
+ errors: 0 warnings: 3 unknown: 0
+schema/baseline-lr3.sql
+ errors: 0 warnings: 3 unknown: 0
+schema/current.sql
+ errors: 0 warnings: 3 unknown: 0
+schema/migrations/0002_ascentgroup_note.sql
+ errors: 0 warnings: 0 unknown: 0
+schema/migrations/0003_climber_phone.sql
+ errors: 0 warnings: 0 unknown: 0
+schema/note-v1.sql
+ errors: 0 warnings: 3 unknown: 0
+schema/phone-v2.sql
+ errors: 0 warnings: 3 unknown: 0

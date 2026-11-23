@@ -1,0 +1,14 @@
+VERSHINA - LR8 MIGRATION-POLICY - STAGE
+$ installed root-owned nullable AddField allowlist
+def validate_plan(plan):
+    """Never authorize RunSQL/RunPython, removals, backwards or foreign apps."""
+    for migration in plan:
+        expected=ALLOWED_FIELDS.get(migration.get('name'))
+        if migration.get('app')!='club' or migration.get('backwards') or expected is None:
+            raise ValueError('Only the two approved forward club migrations are allowed.')
+        operations=migration.get('operations',[])
+        if len(operations)!=1:raise ValueError('Unexpected migration operations.')
+        operation=operations[0]
+        actual=(operation.get('model'),operation.get('name'),operation.get('field_type'),operation.get('max_length'))
+        if operation.get('operation')!='AddField' or operation.get('null') is not True or actual!=expected:
+            raise ValueError('Only the approved nullable note/phone fields may be added.')

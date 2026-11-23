@@ -1,0 +1,15 @@
+VERSHINA - LR8 SCHEMA-EXPORT - TEST
+$ actual native export tool
+pg_dump (PostgreSQL) 16.16 (Debian 16.16-1.pgdg13+1)
+$ pg_dump --schema-only --schema=public --no-owner --no-privileges
+$ git show dd8b14a:schema/note-v1.sql (saved real TEST export)
+CREATE TABLE public.club_ascentgroup (
+    id bigint NOT NULL,
+    name character varying(140) NOT NULL,
+    started_at timestamp with time zone NOT NULL,
+    ended_at timestamp with time zone,
+    mountain_id bigint NOT NULL,
+    note text,
+    CONSTRAINT ascent_end_after_start CHECK (((ended_at IS NULL) OR (ended_at >= started_at)))
+);
+Normalized SHA256: 5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e

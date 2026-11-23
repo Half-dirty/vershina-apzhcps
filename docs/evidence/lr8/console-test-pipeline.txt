@@ -1,0 +1,18 @@
+VERSHINA - LR8 PIPELINE - TEST
+Vershina_Container
+1. Bandit: безопасность Python
+2. Gitleaks: поиск секретов
+3. pgspot: безопасность SQL
+4. Docker → PostgreSQL-тесты → публикация dev/prod
+5. Доставка dev на STAGE
+Vershina_Production
+1. Bandit: безопасность Python
+2. Gitleaks: проверка секретов
+3. pgspot: безопасность SQL
+4. Docker → PostgreSQL-тесты → публикация prod
+5. PROD: сравнение схем и резервная копия
+6. PROD: проверка копии восстановлением
+7. PROD: применение проверенных миграций
+8. PROD: доставка и проверка приложения
+Image identity: ci-%teamcity.build.id%-<full revision>
+Same quality gates; distinct STAGE and PROD receivers.

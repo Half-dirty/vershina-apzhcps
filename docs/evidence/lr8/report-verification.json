@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-23",
+  "pages": 20,
+  "reference_pages": 20,
+  "all_page_images_reviewed": true,
+  "assignment_points": 15,
+  "manual_schema_before_application": true,
+  "automatic_stage_build_id": 39,
+  "final_stage_verification_build_id": 43,
+  "successful_production_build_id": 44,
+  "application_cases": 63,
+  "delivery_protocol_cases": 20,
+  "schemas_identical": true,
+  "backup_verified_by_actual_isolated_restore": true,
+  "database_data_in_general_archive": false,
+  "hashes": {
+    "docx": "832de2283a01b7f28fd038386a2e2c4940d870db6d9bd0b203d1c5d0ab3311bc",
+    "pdf": "9315e620a97cc3589f5dfecb4af9307e46f07c6bb913f790bee2264c13ffebbc"
+  }
+}

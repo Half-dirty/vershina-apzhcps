@@ -1,0 +1,13 @@
+VERSHINA - LR8 BACKUP - PROD
+$ real private backup receipt; contents of database not displayed
+Build: 44
+Revision: ffac739c27a852441cd614e2830b1774a5962d0f
+Bytes: 39087
+Backup SHA256: 051046401c0d42ba2afde4d22db96861706a1c5744007e8ca2f45895c79c3914
+Verified by isolated restore: True
+Schema before: aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51
+Target schema: e016bbd69b315bada3d67ec42645feda25e5e4ff471e51b5ceff304e580650a5
+Restored snapshot: 0e0251e757671ae0edc13625bd52558de7a5d86ed036619f9884a3dd41bacb58
+Table counts: {"auth_group": 0, "auth_group_permissions": 0, "auth_permission": 40, "auth_user": 1, "auth_user_groups": 0, "auth_user_user_permissions": 0, "club_ascentgroup": 8, "club_climber": 10, "club_event": 0, "club_membership": 24, "club_mountain": 6, "django_content_type": 10, "django_migrations": 16, "django_session": 1}
+Sequences checked: 13
+Archive retained privately with mode 600; no host ports published.
