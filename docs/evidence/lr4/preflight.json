@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-23",
+  "stand": "TEST",
+  "runner": "manual validation of ci/build.sh before TeamCity configuration",
+  "source_branch": "dev",
+  "revision": "1e1e2af",
+  "tests": 42,
+  "failures": 0,
+  "seconds": 4.57,
+  "publication": "skipped for validation/lr4 label; not evidence of a real feature branch build",
+  "database": "separate temporary PostgreSQL container; removed after tests",
+  "working_databases_modified": false
+}

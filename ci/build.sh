@@ -5,6 +5,12 @@ set +x
 : "${BUILD_NUMBER:?BUILD_NUMBER is required}"
 : "${BUILD_BRANCH:?BUILD_BRANCH is required}"
 : "${BUILD_REVISION:?BUILD_REVISION is required}"
+# The VCS root's default branch is refs/heads/dev. Some TeamCity views/API calls
+# denote its logical name as <default>; preserve the same publication rule.
+case "$BUILD_BRANCH" in
+    '<default>'|refs/heads/dev) BUILD_BRANCH=dev;;
+    refs/heads/prod) BUILD_BRANCH=prod;;
+esac
 case "$BUILD_NUMBER" in *[!0-9]*|'') exit 2;; esac
 case "$BUILD_REVISION" in *[!0-9a-f]*|'') exit 2;; esac
 image="nkuznetsov241326/vershina:ci-${BUILD_NUMBER}-${BUILD_REVISION}"
