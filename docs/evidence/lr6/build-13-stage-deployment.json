@@ -1,0 +1,1 @@
+{"action": "deploy", "stand": "STAGE", "revision": "df5e896e512c3437142f6098144affefa1a39c9e", "image": "nkuznetsov241326/vershina:ci-13-df5e896e512c3437142f6098144affefa1a39c9e", "health": {"project": "vershina", "status": "ok", "environment": "STAGE", "version": "0.3.0+df5e896", "database": "postgresql"}, "database_volume_removed": false}

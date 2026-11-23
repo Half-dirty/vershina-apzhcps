@@ -1,0 +1,23 @@
+VERSHINA - LR6 PROBES
+$ saved results: isolated probes, code never executed
+{
+  "bandit": {
+    "exit_code": 1,
+    "expected": 1
+  },
+  "gitleaks": {
+    "exit_code": 1,
+    "expected": 1
+  },
+  "note": "Isolated non-executed unsafe source and fabricated non-working token; scanners offline; not application code or real credentials."
+}
+
+Gitleaks rule: github-pat Secret: REDACTED Match: REDACTED
+Full-history scope: {
+  "date": "2026-11-23",
+  "mode": "git --all",
+  "commits": 19,
+  "findings": 0,
+  "point": "before isolated LR6 failure demonstration"
+}
+

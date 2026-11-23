@@ -1,0 +1,329 @@
+[
+  {
+    "id": 12,
+    "number": "12",
+    "branchName": "dev",
+    "status": "FAILURE",
+    "state": "finished",
+    "statusText": "Tests passed: 50; exit code 1 (Step: Доставка dev на STAGE (Command Line)) (new)",
+    "startDate": "20261123T143653+0000",
+    "finishDate": "20261123T143745+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/12",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "df5e896e512c3437142f6098144affefa1a39c9e",
+          "vcsBranchName": "refs/heads/dev",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T143652+0000"
+    },
+    "statistics": {
+      "PassedTestCount": "50",
+      "BuildDuration": "52525"
+    }
+  },
+  {
+    "id": 13,
+    "number": "13",
+    "branchName": "dev",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T144241+0000",
+    "finishDate": "20261123T144413+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/13",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "df5e896e512c3437142f6098144affefa1a39c9e",
+          "vcsBranchName": "refs/heads/dev",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "user",
+      "date": "20261123T144238+0000",
+      "user": {
+        "username": "nikita",
+        "name": "Кузнецов Никита Владимирович",
+        "id": 2,
+        "href": "/app/rest/users/id:2"
+      }
+    },
+    "statistics": {
+      "PassedTestCount": "50",
+      "BuildDuration": "91856"
+    }
+  },
+  {
+    "id": 14,
+    "number": "14",
+    "branchName": "feature/lr6-static-analysis",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T144533+0000",
+    "finishDate": "20261123T144605+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/14",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "8bec5bf59aac3a75985cbceaec1f8affbb982f41",
+          "vcsBranchName": "refs/heads/feature/lr6-static-analysis",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T144533+0000"
+    },
+    "statistics": {
+      "PassedTestCount": "50",
+      "BuildDuration": "31452"
+    }
+  },
+  {
+    "id": 15,
+    "number": "15",
+    "branchName": "feature/lr6-bandit-demo",
+    "status": "FAILURE",
+    "state": "finished",
+    "statusText": "Exit code 1 (Step: Bandit: безопасность Python (Command Line)) (new)",
+    "startDate": "20261123T144814+0000",
+    "finishDate": "20261123T144826+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/15",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "264dcab378a340e4d2d91d87c50695d1714d2edb",
+          "vcsBranchName": "refs/heads/feature/lr6-bandit-demo",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T144813+0000"
+    },
+    "statistics": {
+      "BuildDuration": "12076"
+    }
+  },
+  {
+    "id": 16,
+    "number": "16",
+    "branchName": "feature/lr6-bandit-demo",
+    "status": "FAILURE",
+    "state": "finished",
+    "statusText": "Exit code 1 (Step: Bandit: безопасность Python (Command Line))",
+    "startDate": "20261123T144849+0000",
+    "finishDate": "20261123T144901+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/16",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "264dcab378a340e4d2d91d87c50695d1714d2edb",
+          "vcsBranchName": "refs/heads/feature/lr6-bandit-demo",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "user",
+      "date": "20261123T144847+0000",
+      "user": {
+        "username": "nikita",
+        "name": "Кузнецов Никита Владимирович",
+        "id": 2,
+        "href": "/app/rest/users/id:2"
+      }
+    },
+    "statistics": {
+      "BuildDuration": "11463"
+    }
+  },
+  {
+    "id": 17,
+    "number": "17",
+    "branchName": "feature/lr6-bandit-demo",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T145054+0000",
+    "finishDate": "20261123T145145+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/17",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "6461339b54cbde819731cc47db3721973c105274",
+          "vcsBranchName": "refs/heads/feature/lr6-bandit-demo",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T145053+0000"
+    },
+    "statistics": {
+      "PassedTestCount": "50",
+      "BuildDuration": "51561"
+    }
+  },
+  {
+    "id": 18,
+    "number": "18",
+    "branchName": "feature/lr6-static-analysis",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T145154+0000",
+    "finishDate": "20261123T145235+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/18",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "0444c5cd86b28739e9fdfbc7605996ecfbdf35b3",
+          "vcsBranchName": "refs/heads/feature/lr6-static-analysis",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T145153+0000"
+    },
+    "statistics": {
+      "PassedTestCount": "50",
+      "BuildDuration": "41719"
+    }
+  },
+  {
+    "id": 19,
+    "number": "19",
+    "branchName": "feature/lr6-bandit-demo",
+    "status": "FAILURE",
+    "state": "finished",
+    "statusText": "Exit code 1 (Step: Bandit: безопасность Python (Command Line)) (new)",
+    "startDate": "20261123T145314+0000",
+    "finishDate": "20261123T145325+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/19",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "ce6953b49c2961bb96060fcca954bbcb7527d942",
+          "vcsBranchName": "refs/heads/feature/lr6-bandit-demo",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T145314+0000"
+    },
+    "statistics": {
+      "BuildDuration": "11506"
+    }
+  },
+  {
+    "id": 20,
+    "number": "20",
+    "branchName": "feature/lr6-bandit-demo",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 50",
+    "startDate": "20261123T174231+0000",
+    "finishDate": "20261123T174302+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/20",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "70aaa3e6f283d7c2e364fb98255e6f617f6ee05e",
+          "vcsBranchName": "refs/heads/feature/lr6-bandit-demo",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "user",
+      "date": "20261123T174214+0000",
+      "user": {
+        "username": "nikita",
+        "name": "Кузнецов Никита Владимирович",
+        "id": 2,
+        "href": "/app/rest/users/id:2"
+      }
+    },
+    "statistics": {
+      "PassedTestCount": "50",
+      "BuildDuration": "31209"
+    }
+  }
+]
