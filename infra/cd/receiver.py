@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.request
 
 ROOT=Path('/srv/vershina-container')
@@ -151,7 +152,13 @@ def deploy(tag,revision,stand):
 def check_release(tag,revision,stand):
     branch,_=STANDS[stand]
     if command('git','status','--porcelain'):raise ValueError('Working tree has changes; delivery refused.')
-    command('git','fetch','origin',branch)
+    for attempt in range(3):
+        try:
+            command('git','fetch','origin',branch)
+            break
+        except RuntimeError:
+            if attempt==2:raise
+            time.sleep(2**attempt)
     if command('git','rev-parse','FETCH_HEAD')!=revision:
         raise ValueError('Branch has advanced; wait for its current successful build.')
     image=REPOSITORY+':'+tag
