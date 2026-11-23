@@ -1,0 +1,11 @@
+{
+  "bandit": {
+    "exit_code": 1,
+    "expected": 1
+  },
+  "gitleaks": {
+    "exit_code": 1,
+    "expected": 1
+  },
+  "note": "Isolated non-executed unsafe source and fabricated non-working token; scanners offline; not application code or real credentials."
+}

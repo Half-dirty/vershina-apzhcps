@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-23",
+  "pages": 11,
+  "reference_pages": 11,
+  "all_page_images_reviewed": true,
+  "successful_builds": [
+    14,
+    18,
+    20
+  ],
+  "intentional_security_failures": [
+    15,
+    16,
+    19
+  ],
+  "final_clean_failure": 19,
+  "final_failure_artifacts": [
+    "bandit.json"
+  ],
+  "test_count_successful_builds": 50,
+  "bandit": {
+    "version": "1.9.4",
+    "LOW": 64,
+    "MEDIUM": 3,
+    "HIGH": 0,
+    "gate": "HIGH or scan error"
+  },
+  "gitleaks": {
+    "version": "8.30.1",
+    "findings": 0,
+    "gate": "any finding or scan error"
+  },
+  "hashes": {
+    "docx": "72c859c039c030a3fa2fcd1129bf4117ed846df68e256678d648066582fc6abe",
+    "pdf": "a14d565ec1cd09d2dae72a14ba205c1315ca54805a8d8e6cad98241801e52ab7"
+  }
+}

@@ -1,0 +1,14 @@
+VERSHINA - LR6 STEPS
+$ saved TeamCity REST: required runners, actual order
+RUNNER_5 | Bandit: безопасность Python
+sh ci/bandit.sh
+Execution policy: default
+RUNNER_6 | Gitleaks: поиск секретов
+sh ci/gitleaks.sh
+Execution policy: default
+RUNNER_7 | Docker → PostgreSQL-тесты → публикация dev/prod
+sh ci/build.sh
+Execution policy: default
+RUNNER_8 | Доставка dev на STAGE
+case "$BUILD_BRANCH" in dev|refs/heads/dev|'<default>') sh ci/deploy-stage.sh ;; *) echo "STAGE delivery skipped for this branch" ;; esac
+Execution policy: default
