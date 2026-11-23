@@ -1,0 +1,50 @@
+#!/bin/sh
+# Run on the private TEST agent. Production databases are never used by tests.
+set -eu
+set +x
+: "${BUILD_NUMBER:?BUILD_NUMBER is required}"
+: "${BUILD_BRANCH:?BUILD_BRANCH is required}"
+: "${BUILD_REVISION:?BUILD_REVISION is required}"
+case "$BUILD_NUMBER" in *[!0-9]*|'') exit 2;; esac
+case "$BUILD_REVISION" in *[!0-9a-f]*|'') exit 2;; esac
+image="nkuznetsov241326/vershina:ci-${BUILD_NUMBER}-${BUILD_REVISION}"
+prefix="vershina-ci-${BUILD_NUMBER}"
+temporary=$(mktemp -d)
+cleanup() {
+    docker rm -f "${prefix}-tests" "${prefix}-db" >/dev/null 2>&1 || true
+    docker network rm "$prefix" >/dev/null 2>&1 || true
+    rm -f "$temporary/database.env" "$temporary/tests.env"
+    rmdir "$temporary" 2>/dev/null || true
+}
+trap cleanup EXIT HUP INT TERM
+mkdir -p reports
+password=$(head -c 32 /dev/urandom | base64 | tr -d '\n')
+secret=$(head -c 48 /dev/urandom | base64 | tr -d '\n')
+umask 077
+printf 'POSTGRES_DB=vershina\nPOSTGRES_USER=ci\nPOSTGRES_PASSWORD=%s\n' "$password" > "$temporary/database.env"
+printf 'POSTGRES_DB=vershina\nPOSTGRES_USER=ci\nPOSTGRES_PASSWORD=%s\nPOSTGRES_HOST=%s-db\nDB_ENGINE=postgresql\nDJANGO_SECRET_KEY=%s\nDJANGO_ALLOWED_HOSTS=testserver,localhost\nAPP_ENV=CI\nAPP_VERSION=%s\n' "$password" "$prefix" "$secret" "$BUILD_REVISION" > "$temporary/tests.env"
+unset password secret
+docker build --tag "$image" .
+docker network create "$prefix" >/dev/null
+docker run -d --name "${prefix}-db" --network "$prefix" --env-file "$temporary/database.env" postgres:16 >/dev/null
+attempt=0
+until docker exec "${prefix}-db" pg_isready -U ci -d vershina >/dev/null 2>&1; do
+    attempt=$((attempt+1))
+    [ "$attempt" -le 40 ] || { echo 'CI database did not become ready'; exit 1; }
+    sleep 2
+done
+# The image contains the same source and dependency set that will be delivered.
+docker run --name "${prefix}-tests" --network "$prefix" --env-file "$temporary/tests.env" --entrypoint python "$image" -m pytest --tb=no -p no:cacheprovider --junitxml=/tmp/tests.xml
+docker cp "${prefix}-tests:/tmp/tests.xml" reports/tests.xml
+printf '%s\n' "$BUILD_REVISION" > reports/revision.txt
+printf '%s\n' "$image" > reports/image.txt
+case "$BUILD_BRANCH" in
+    dev|prod)
+        docker push "$image"
+        docker tag "$image" "nkuznetsov241326/vershina:$BUILD_BRANCH"
+        docker push "nkuznetsov241326/vershina:$BUILD_BRANCH"
+        printf 'Published branch %s\n' "$BUILD_BRANCH"
+        ;;
+    *) printf 'Built and tested branch %s; registry publication skipped\n' "$BUILD_BRANCH";;
+esac
+docker image inspect "$image" --format '{{.Id}}' > reports/image-id.txt

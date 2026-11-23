@@ -1,0 +1,16 @@
+{
+  "stand": "stage",
+  "mode": "compose",
+  "url": "http://192.168.26.52:8080",
+  "login": true,
+  "css_http": 200,
+  "mountains": 6,
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "STAGE",
+    "version": "0.2.0",
+    "database": "postgresql"
+  },
+  "page_errors": []
+}

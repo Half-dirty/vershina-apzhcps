@@ -30,7 +30,7 @@
 ## Текущее состояние
 
 ЛР1: подготовлено ТЗ по образцу, 27 страниц. ЛР2: созданы и проверены три Ubuntu ВМ VMware, сеть, удалённый Git и прототип с PostgreSQL; отчёт 9 страниц. Подробности и управление стендами — infra/lr2/readme.md.
-Следующие этапы: Docker, Compose, TeamCity, доставка, анализ кода и миграции; эти результаты не объявляются выполненными заранее.
+ЛР3 выполнена: Docker/Compose, PostgreSQL на трёх стендах и проверка сохранности данных; отчёт 12 страниц. Следующие этапы: TeamCity, доставка, анализ кода и миграции.
 Примечание к группе и телефон альпиниста сейчас намеренно отсутствуют: это два будущих изменения для ЛР8.
 
 ## Локальный просмотр на Windows
@@ -65,13 +65,13 @@ python manage.py collectstatic --noinput
 gunicorn config.wsgi:application --bind 0.0.0.0:8000
 ```
 
-Dockerfile, Compose и доставка добавляются и проверяются на следующем этапе ЛР3–ЛР5.
-Это инструкция исходной версии: готовые контейнерные артефакты не объявляются выполненными до их проверки.
+Контейнерная версия: Dockerfile и docker-compose.yaml в корне, инструкция infra/lr3/readme.md. Адреса TEST/STAGE/PROD — 192.168.26.51/52/53:8080. Нативный прототип ЛР2 остаётся отдельно на :8000. TeamCity на TEST:8111 находится в настройке; доставка ещё не завершена.
 
 ## Проверки
 
 ```powershell
 .venv\Scripts\python.exe manage.py check
+.venv\Scripts\python.exe manage.py collectstatic --noinput
 .venv\Scripts\python.exe -m pytest --junitxml=.local/tests-local.xml
 .venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
@@ -85,3 +85,5 @@ Dockerfile, Compose и доставка добавляются и проверя
 Код распространяется под MIT, полный текст — LICENSE. Учебные PDF не включаются в лицензию проекта и не копируются в репозиторий.
 Задания: «АПЖЦПС_Список_проектов.pdf», с. 2–3; «Лабораторная работа 1–8.pdf».
 Результаты сверки — docs/requirements-audit.md. ТЗ — docs/LR1_Техническое_задание.docx и соответствующий PDF. ЛР2 — docs/LR2_Виртуализация.docx и PDF.
+
+Отчёт ЛР3: docs/LR3_Контейнеризация.docx и PDF. Исходный образ опубликован в закрытом nkuznetsov241326/vershina с тегом lr3.

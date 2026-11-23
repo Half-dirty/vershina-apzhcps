@@ -1,0 +1,19 @@
+{
+  "marker": "Учебная вершина ЛР3",
+  "record_before": "10 objects imported automatically (use -v 2 for details).\n\n[{\"id\": 7, \"name\": \"Учебная вершина ЛР3\", \"height\": 1000}]",
+  "record_after": "10 objects imported automatically (use -v 2 for details).\n\n[{\"id\": 7, \"name\": \"Учебная вершина ЛР3\", \"height\": 1000}]",
+  "containers_before": [
+    "a6bcfb02befdf28b51c1e3a6d3cd2d9c94fafe7d3ecea053d0db6191c8362f64",
+    "148480258a290d90953f1daa4024ad5f3486130b83b9d43943a5558270ebf23a"
+  ],
+  "containers_after": [
+    "6a352bcfbe3ca6d561f7f8a56f02d0cf9c36590796da889a65e9fd1bd3bc75ea",
+    "6436fbddf553d196891dcf04ccdadf9a42472d83cecccd9af01a1445fc8f12b0"
+  ],
+  "volumes_before": [
+    "vershina_pgdata"
+  ],
+  "command": "docker compose --env-file .local/compose.env down; docker compose --env-file .local/compose.env up -d --wait",
+  "volumes_removed": false,
+  "same_record_after_recreation": true
+}
