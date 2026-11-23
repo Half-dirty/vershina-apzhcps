@@ -7,4 +7,3 @@ user_action_rejected = Signal()
 def record_rejected_action(sender, *, user, code, object_ref, message, **kwargs):
     # Called after rollback so the rejection remains in the event journal.
     Event.objects.create(user=user, code=code, object_ref=object_ref, message=message[:300])
-

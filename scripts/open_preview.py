@@ -36,4 +36,3 @@ if not ready():
     if not ready():sys.exit('Не удалось запустить приложение. Подробности: .local/server.log.')
 webbrowser.open(url)
 print('Открыт кабинет Вершина. Данные входа: .local/access.txt')
-

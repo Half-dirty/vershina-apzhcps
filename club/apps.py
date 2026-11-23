@@ -7,4 +7,3 @@ class ClubConfig(AppConfig):
 
     def ready(self):
         from . import hooks  # noqa: F401
-

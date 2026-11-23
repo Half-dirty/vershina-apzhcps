@@ -3,4 +3,3 @@
 <body><header><a class="brand" href="{% url 'home' %}"><span class="logo">△</span> Вершина</a><span class="environment">{{ app_env }} · {{ app_version }}</span>{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<span>{{ user.username }}</span><button class="quiet" type="submit">Выйти</button></form>{% endif %}</header>
 {% if user.is_authenticated %}<nav aria-label="Главное меню"><a href="{% url 'home' %}">Обзор</a><a href="{% url 'mountains' %}">Вершины</a><a href="{% url 'climbers' %}">Альпинисты</a><a href="{% url 'groups' %}">Восхождения</a><a href="{% url 'reports' %}">Статистика</a><a href="{% url 'journal' %}">Журнал событий</a></nav>{% endif %}
 <main>{% for message in messages %}<div class="message" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main><footer>Учёт восхождений альпинистского клуба</footer></body></html>
-

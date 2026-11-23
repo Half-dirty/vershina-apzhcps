@@ -31,4 +31,3 @@ class Command(BaseCommand):
             if i==5: indices=[0,1,8]  # Repeated Elbrus ascent for the first two climbers.
             Membership.objects.bulk_create([Membership(group=group,climber=people[j]) for j in indices])
         self.stdout.write(self.style.SUCCESS('Created 6 mountains, 10 fictional climbers and 8 ascents.'))
-

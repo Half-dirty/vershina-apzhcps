@@ -183,4 +183,3 @@ def test_csrf_protection(data):
     user,*_=data
     client=Client(enforce_csrf_checks=True);client.force_login(user)
     assert client.post(reverse('climber_new'),{'full_name':'X','address':'X'}).status_code==403
-

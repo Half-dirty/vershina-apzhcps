@@ -78,4 +78,3 @@ def finish_group(*, group_pk, ended_at):
     group.full_clean()
     group.save(update_fields=['ended_at'])
     return group
-

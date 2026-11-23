@@ -13,4 +13,3 @@ urlpatterns = [
     path('groups/<int:pk>/', views.group_detail, name='group'),
     path('reports/', views.reports, name='reports'), path('journal/', views.journal, name='journal'),
 ]
-

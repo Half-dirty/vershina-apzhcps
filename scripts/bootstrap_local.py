@@ -30,4 +30,3 @@ if not user_model.objects.filter(username='nikita').exists():
 if not Mountain.objects.exists():
     subprocess.run([sys.executable,'manage.py','seed_demo'],check=True)
 print('Local preview initialized. Login data is in .local/access.txt (not tracked by Git).')
-

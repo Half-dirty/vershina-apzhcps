@@ -34,4 +34,3 @@ def climber_mountain_counts():
     mountains = list(Mountain.objects.all())
     return [(climber, mountain, counts.get((climber.pk, mountain.pk), 0))
             for climber in Climber.objects.all() for mountain in mountains]
-

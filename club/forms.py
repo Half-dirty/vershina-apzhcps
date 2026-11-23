@@ -34,4 +34,3 @@ class PeriodForm(forms.Form):
         if data.get('first') and data.get('last') and data['first'] > data['last']:
             raise forms.ValidationError('Начальная дата не может быть позже конечной.')
         return data
-

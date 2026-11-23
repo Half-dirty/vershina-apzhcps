@@ -1,2 +1,1 @@
 {% extends 'base.html' %}{% block content %}<section class="login"><div class="eyebrow">АЛЬПИНИСТСКИЙ КЛУБ</div><h1>Вход в кабинет</h1><p class="lead">Вершины, составы групп и история восхождений в одном месте.</p><form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button type="submit">Войти</button></form></section>{% endblock %}
-

@@ -135,4 +135,3 @@ def reports(request):
 @login_required
 def journal(request):
     return render(request, 'club/journal.html', {'items': Event.objects.select_related('user')[:100]})
-

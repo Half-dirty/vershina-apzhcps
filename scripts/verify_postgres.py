@@ -34,4 +34,3 @@ current.update(values)
 current.update(DB_ENGINE='postgresql',POSTGRES_HOST='127.0.0.1',POSTGRES_PORT='55432')
 env.write_text('\n'.join(k+'='+v for k,v in current.items())+'\n',encoding='utf8')
 print('PostgreSQL tests passed. Demo data and local preview configured; secrets not printed.')
-

@@ -9,4 +9,3 @@ reports/runtime/
 *.sqlite3
 *.sqlite3-*
 .coverage
-

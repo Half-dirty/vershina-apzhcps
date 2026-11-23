@@ -751,4 +751,3 @@ ALTER TABLE ONLY public.club_membership
 --
 
 \unrestrict ln2fwKFgJdx7LHuMevfRdpnrsBByypQAkE21R5jtMvjWmKamcu0HqtJ737ooCoo
-
