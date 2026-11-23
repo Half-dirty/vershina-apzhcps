@@ -1,0 +1,11 @@
+VERSHINA - LR7 TEST-STEP
+$ git show d7c8d94:ci/build.sh (test invocation and result handling)
+test_result=0
+docker run --name "${prefix}-tests" --network "$prefix" --env-file "$temporary/tests.env" --entrypoint python "$image" -m pytest --tb=no -p no:cacheprovider --junitxml=/tmp/tests.xml || test_result=$?
+docker cp "${prefix}-tests:/tmp/tests.xml" reports/tests.xml
+[ "$test_result" -eq 0 ] || exit "$test_result"
+printf '%s\n' "$BUILD_REVISION" > reports/revision.txt
+printf '%s\n' "$image" > reports/image.txt
+case "$BUILD_BRANCH" in
+Same tested application image; isolated temporary PostgreSQL.
+No branch condition around pytest; publication follows only success.
