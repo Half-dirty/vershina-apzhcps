@@ -306,5 +306,60 @@
     "data_and_modules": "Django Client с enforce_csrf_checks, POST без CSRF токена",
     "expected": "Создание альпиниста отклонено с HTTP 403.",
     "instances": 1
+  },
+  {
+    "id": "T29",
+    "test": "test_f7_inclusive_day_and_open_ascent",
+    "file": "club/tests/test_period_filter.py",
+    "line": 22,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: GET /groups за 03.07.2026; закрытая на границе, открытая, будущая и другая вершина",
+    "expected": "HTTP 200; три пересекающиеся группы, будущая исключена",
+    "instances": 1
+  },
+  {
+    "id": "T30",
+    "test": "test_f7_period_intersects_selected_mountain",
+    "file": "club/tests/test_period_filter.py",
+    "line": 29,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: тот же день и ID выбранной горы; groups + overlapping_groups + PostgreSQL",
+    "expected": "Две группы этой горы; ID и скрытое поле mountain сохранены",
+    "instances": 1
+  },
+  {
+    "id": "T31",
+    "test": "test_f7_invalid_period_does_not_show_unfiltered_history",
+    "file": "club/tests/test_period_filter.py",
+    "line": 42,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: четыре набора: 04.07→03.07; только 03.07; last=not-a-date; обе даты 31.12.9999",
+    "expected": "Для каждого: HTTP 200, ошибка формы, пустой результат и Event INVALID_INPUT",
+    "instances": 4
+  },
+  {
+    "id": "T32",
+    "test": "test_f7_blank_period_restores_full_history",
+    "file": "club/tests/test_period_filter.py",
+    "line": 48,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: GET с first=last=\"\"; четыре группы PostgreSQL",
+    "expected": "Форма не связана с периодом; возвращены все четыре группы",
+    "instances": 1
+  },
+  {
+    "id": "T33",
+    "test": "test_f7_empty_result_has_clear_message",
+    "file": "club/tests/test_period_filter.py",
+    "line": 53,
+    "kind": "INTEGRATION",
+    "requirements": "F7",
+    "data_and_modules": "F7: GET за 01.01.2020, когда восхождений нет",
+    "expected": "Пустой результат и понятное сообщение об отсутствии восхождений",
+    "instances": 1
   }
 ]
