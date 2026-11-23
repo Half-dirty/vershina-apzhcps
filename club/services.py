@@ -44,6 +44,7 @@ def save_mountain(*, data, pk=None):
 def save_climber(*, data, pk=None):
     climber = Climber.objects.select_for_update().get(pk=pk) if pk else Climber()
     climber.full_name, climber.address = data['full_name'], data['address']
+    climber.phone = data.get('phone') or None
     climber.full_clean()
     climber.save()
     return climber
@@ -54,6 +55,14 @@ def create_group(*, data):
     group = AscentGroup(name=data['name'], mountain=mountain, started_at=data['started_at'])
     group.full_clean()
     group.save()
+    return group
+
+@checked_action
+def save_group_note(*, group_pk, note):
+    group = AscentGroup.objects.select_for_update().get(pk=group_pk)
+    group.note = note or None
+    group.full_clean()
+    group.save(update_fields=['note'])
     return group
 
 @checked_action

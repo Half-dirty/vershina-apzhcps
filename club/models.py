@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 
 class Mountain(models.Model):
@@ -19,6 +19,8 @@ class Mountain(models.Model):
 class Climber(models.Model):
     full_name = models.CharField('ФИО', max_length=180)
     address = models.CharField('Адрес', max_length=250)
+    phone = models.CharField('Телефон', max_length=30, null=True, blank=True,
+        validators=[RegexValidator(r'^\+?[0-9 ()-]{7,30}$', 'Укажите телефон: 7–30 цифр, пробелов, скобок и дефисов; плюс допустим в начале.')])
 
     class Meta:
         ordering = ['full_name', 'pk']
@@ -31,6 +33,7 @@ class AscentGroup(models.Model):
     mountain = models.ForeignKey(Mountain, on_delete=models.PROTECT, related_name='ascents', verbose_name='Вершина')
     started_at = models.DateTimeField('Начало восхождения')
     ended_at = models.DateTimeField('Завершение', null=True, blank=True)
+    note = models.TextField('Примечание', max_length=1000, null=True, blank=True)
     members = models.ManyToManyField(Climber, through='Membership', related_name='ascents', verbose_name='Участники')
 
     class Meta:

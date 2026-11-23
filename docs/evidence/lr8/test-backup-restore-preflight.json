@@ -1,0 +1,64 @@
+{
+  "scope": "TEST only; no receiver installation or migration",
+  "backup": {
+    "stand": "TEST",
+    "tag": "ci-0-07947f03fdb488f1a38961cc86bc18a8049c3d08",
+    "revision": "07947f03fdb488f1a38961cc86bc18a8049c3d08",
+    "created_utc": "20261123T185719Z",
+    "file": "test-ci-0-07947f03fdb488f1a38961cc86bc18a8049c3d08-20261123T185719Z.dump",
+    "bytes": 39631,
+    "sha256": "a4fbfafbf5e3c3528cbc2cc4a93f363fbb6b60b88b7e92c608520cc4f5e9aa45",
+    "schema_before": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+    "target_schema": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+    "business_before": {
+      "base": {
+        "club_mountain": {
+          "count": 7,
+          "sha256": "66aa7860bc240697660d263982c0e67d40738f1bbc5a8c6a297a684fce800cf6"
+        },
+        "club_climber": {
+          "count": 10,
+          "sha256": "6aa13777d7d958a809fff06852b8d50a1842c337d7b2b3315e35666c76254bfb"
+        },
+        "club_ascentgroup": {
+          "count": 8,
+          "sha256": "0d8d1e622c63369297983392bd3d574333916113212e1dcaf636d160b4f038c1"
+        },
+        "club_membership": {
+          "count": 24,
+          "sha256": "eb276f6e99fbad0054b08d03b067b0a7085abdeb49c836cc1bf8a2022d349ac2"
+        }
+      },
+      "optional": {
+        "club_ascentgroup.note": "bef07a4863ec2aa82866b7dfca572bf7fbf60f4de50fd040123f456c37e6a21e"
+      }
+    },
+    "verified": false,
+    "snapshot_sha256": "eb2e8b581ebe0ceb4ce5b6f02bcb1fd549347ce54d70fefb73b804687eba412c"
+  },
+  "verification": {
+    "stand": "TEST",
+    "tag": "ci-0-07947f03fdb488f1a38961cc86bc18a8049c3d08",
+    "backup_sha256": "a4fbfafbf5e3c3528cbc2cc4a93f363fbb6b60b88b7e92c608520cc4f5e9aa45",
+    "bytes": 39631,
+    "verified_by_isolated_restore": true,
+    "all_table_counts": {
+      "auth_group": 0,
+      "auth_group_permissions": 0,
+      "auth_permission": 40,
+      "auth_user": 1,
+      "auth_user_groups": 0,
+      "auth_user_user_permissions": 0,
+      "club_ascentgroup": 8,
+      "club_climber": 10,
+      "club_event": 0,
+      "club_membership": 24,
+      "club_mountain": 7,
+      "django_content_type": 10,
+      "django_migrations": 17,
+      "django_session": 6
+    },
+    "snapshot_sha256": "eb2e8b581ebe0ceb4ce5b6f02bcb1fd549347ce54d70fefb73b804687eba412c",
+    "host_ports_published": false
+  }
+}

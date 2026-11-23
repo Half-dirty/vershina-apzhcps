@@ -1,0 +1,21 @@
+{
+  "stand": "stage",
+  "url": "http://192.168.26.52:8080",
+  "group_id": 1,
+  "note_saved_and_reloaded": true,
+  "group_roster_unchanged": true,
+  "roster": [
+    "Алексей Демин",
+    "Анна Кедрова",
+    "Мария Лесная"
+  ],
+  "mobile_no_page_overflow": true,
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "STAGE",
+    "version": "0.4.0+e692f30",
+    "database": "postgresql"
+  },
+  "page_errors": []
+}

@@ -1,0 +1,408 @@
+{
+  "Vershina_Container": {
+    "steps": {
+      "count": 5,
+      "step": [
+        {
+          "id": "RUNNER_10",
+          "name": "Bandit: безопасность Python",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/bandit.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_11",
+          "name": "Gitleaks: поиск секретов",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/gitleaks.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_12",
+          "name": "pgspot: безопасность SQL",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/sql-security.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_13",
+          "name": "Docker → PostgreSQL-тесты → публикация dev/prod",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/build.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_14",
+          "name": "Доставка dev на STAGE",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "case \"$BUILD_BRANCH\" in dev|refs/heads/dev|'<default>') sh ci/deploy-stage.sh ;; *) echo \"STAGE delivery skipped for this branch\" ;; esac"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "triggers": {
+      "count": 1,
+      "trigger": [
+        {
+          "id": "TRIGGER_1",
+          "type": "vcsTrigger",
+          "properties": {
+            "count": 4,
+            "property": [
+              {
+                "name": "branchFilter",
+                "value": "+:*\n-:prod"
+              },
+              {
+                "name": "enableQueueOptimization",
+                "value": "true"
+              },
+              {
+                "name": "quietPeriod",
+                "value": "30"
+              },
+              {
+                "name": "quietPeriodMode",
+                "value": "USE_CUSTOM"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "parameters": {
+      "count": 4,
+      "href": "/app/rest/buildTypes/id:Vershina_Container/parameters",
+      "property": [
+        {
+          "name": "env.BUILD_BRANCH",
+          "value": "%teamcity.build.branch%"
+        },
+        {
+          "name": "env.BUILD_ID",
+          "value": "%teamcity.build.id%"
+        },
+        {
+          "name": "env.BUILD_NUMBER",
+          "value": "%build.number%"
+        },
+        {
+          "name": "env.BUILD_REVISION",
+          "value": "%build.vcs.number%"
+        }
+      ]
+    },
+    "paused": false
+  },
+  "Vershina_Production": {
+    "steps": {
+      "count": 8,
+      "step": [
+        {
+          "id": "RUNNER_15",
+          "name": "Bandit: безопасность Python",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/bandit.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_16",
+          "name": "Gitleaks: проверка секретов",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/gitleaks.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_17",
+          "name": "pgspot: безопасность SQL",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/sql-security.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_18",
+          "name": "Docker → PostgreSQL-тесты → публикация prod",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "sh ci/build.sh"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_19",
+          "name": "PROD: сравнение схем и резервная копия",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "python3 ci/database_delivery.py prod backup"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_20",
+          "name": "PROD: проверка копии восстановлением",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "python3 ci/database_delivery.py prod verify"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_21",
+          "name": "PROD: применение проверенных миграций",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "python3 ci/database_delivery.py prod migrate"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        },
+        {
+          "id": "RUNNER_22",
+          "name": "PROD: доставка и проверка приложения",
+          "type": "simpleRunner",
+          "properties": {
+            "count": 3,
+            "property": [
+              {
+                "name": "script.content",
+                "value": "python3 ci/database_delivery.py prod deploy"
+              },
+              {
+                "name": "teamcity.step.mode",
+                "value": "default"
+              },
+              {
+                "name": "use.custom.script",
+                "value": "true"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "triggers": {
+      "count": 1,
+      "trigger": [
+        {
+          "id": "TRIGGER_2",
+          "type": "vcsTrigger",
+          "properties": {
+            "count": 4,
+            "property": [
+              {
+                "name": "branchFilter",
+                "value": "+:<default>\n+:prod"
+              },
+              {
+                "name": "enableQueueOptimization",
+                "value": "true"
+              },
+              {
+                "name": "quietPeriod",
+                "value": "30"
+              },
+              {
+                "name": "quietPeriodMode",
+                "value": "USE_CUSTOM"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "parameters": {
+      "count": 4,
+      "href": "/app/rest/buildTypes/id:Vershina_Production/parameters",
+      "property": [
+        {
+          "name": "env.BUILD_BRANCH",
+          "value": "%teamcity.build.branch%"
+        },
+        {
+          "name": "env.BUILD_ID",
+          "value": "%teamcity.build.id%"
+        },
+        {
+          "name": "env.BUILD_NUMBER",
+          "value": "%build.number%"
+        },
+        {
+          "name": "env.BUILD_REVISION",
+          "value": "%build.vcs.number%"
+        }
+      ]
+    },
+    "paused": true
+  }
+}

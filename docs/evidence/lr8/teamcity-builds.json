@@ -1,0 +1,218 @@
+[
+  {
+    "id": 30,
+    "number": "30",
+    "branchName": "feature/lr8-manual-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 54",
+    "startDate": "20261123T181959+0000",
+    "finishDate": "20261123T182040+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/30",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "66fc6b1e024b86cab1e1af8e531df1f9ccd2d53c",
+          "vcsBranchName": "refs/heads/feature/lr8-manual-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T181959+0000"
+    },
+    "test_summary": {
+      "total": 54,
+      "failed": 0,
+      "passed": 54
+    }
+  },
+  {
+    "id": 31,
+    "number": "31",
+    "branchName": "feature/lr8-manual-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 54",
+    "startDate": "20261123T182312+0000",
+    "finishDate": "20261123T182343+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/31",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "087aaae48449a4930eee7ad0230611d9733e69ce",
+          "vcsBranchName": "refs/heads/feature/lr8-manual-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T182311+0000"
+    },
+    "test_summary": {
+      "total": 54,
+      "failed": 0,
+      "passed": 54
+    }
+  },
+  {
+    "id": 32,
+    "number": "32",
+    "branchName": "feature/lr8-manual-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 54",
+    "startDate": "20261123T183029+0000",
+    "finishDate": "20261123T183100+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/32",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "dd8b14a94ac1f4398cbf551623507d83e7a0990d",
+          "vcsBranchName": "refs/heads/feature/lr8-manual-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T183029+0000"
+    },
+    "test_summary": {
+      "total": 54,
+      "failed": 0,
+      "passed": 54
+    }
+  },
+  {
+    "id": 33,
+    "number": "33",
+    "branchName": "feature/lr8-manual-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 54",
+    "startDate": "20261123T183728+0000",
+    "finishDate": "20261123T183759+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/33",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "60676999de47a296c828ec5188d5ef75de636b2a",
+          "vcsBranchName": "refs/heads/feature/lr8-manual-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T183728+0000"
+    },
+    "test_summary": {
+      "total": 54,
+      "failed": 0,
+      "passed": 54
+    }
+  },
+  {
+    "id": 34,
+    "number": "34",
+    "branchName": "dev",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 54",
+    "startDate": "20261123T184120+0000",
+    "finishDate": "20261123T184229+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/34",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "e692f30352e289843151db73cc4b5e6cc19f6529",
+          "vcsBranchName": "refs/heads/dev",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T184120+0000"
+    },
+    "test_summary": {
+      "total": 54,
+      "failed": 0,
+      "passed": 54
+    }
+  },
+  {
+    "id": 35,
+    "number": "35",
+    "branchName": "feature/lr8-auto-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 63",
+    "startDate": "20261123T185747+0000",
+    "finishDate": "20261123T185828+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/35",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "07947f03fdb488f1a38961cc86bc18a8049c3d08",
+          "vcsBranchName": "refs/heads/feature/lr8-auto-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T185747+0000"
+    },
+    "test_summary": {
+      "total": 63,
+      "failed": 0,
+      "passed": 63
+    }
+  }
+]

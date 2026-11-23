@@ -1,0 +1,6 @@
+VERSHINA - LR7 RESULTS
+$ saved actual TeamCity build metadata and JUnit
+22 feature/lr7-test-demo FAILURE {'total': 50, 'failed': 1, 'passed': 49, 'failed_names': ['test_f9_unique_people_and_empty_mountain']}
+23 dev SUCCESS {'total': 50, 'failed': 0, 'passed': 50, 'failed_names': []}
+24 feature/lr7-test-evidence SUCCESS {'total': 50, 'failed': 0, 'passed': 50, 'failed_names': []}
+25 feature/lr7-test-demo SUCCESS {'total': 50, 'failed': 0, 'passed': 50, 'failed_names': []}

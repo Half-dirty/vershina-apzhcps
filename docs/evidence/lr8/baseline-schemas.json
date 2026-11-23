@@ -1,0 +1,17 @@
+{
+  "test": {
+    "normalized_sha256": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+    "raw_sha256": "8078d9b61e8e1db627973391d5ba97d7c35b9a0797eea78b3adb866b05b57807",
+    "bytes": 20539
+  },
+  "stage": {
+    "normalized_sha256": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+    "raw_sha256": "703eb8412726342d01aa8d359bd96f36fc59d6b7836e173137ae10d60c25b441",
+    "bytes": 20539
+  },
+  "prod": {
+    "normalized_sha256": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+    "raw_sha256": "a127c5a927bbc73e0cc0b2d34b8cb7da80380c847b378655fe7dfdf88f0ca27f",
+    "bytes": 20539
+  }
+}
