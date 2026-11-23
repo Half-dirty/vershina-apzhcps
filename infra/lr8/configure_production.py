@@ -30,8 +30,7 @@ def main():
                 'privateKeyPath':'/run/vershina/repo-key','username':'git',
                 'ignoreKnownHosts':'false','submoduleCheckout':'IGNORE'})})
     configurations=api('GET','buildTypes').get('buildType',[])
-    if any(item['id']=='Vershina_Production' for item in configurations):
-        raise SystemExit('PROD configuration already exists; refusing implicit replacement.')
+    exists=any(item['id']=='Vershina_Production' for item in configurations)
     steps=[('Bandit: безопасность Python','sh ci/bandit.sh'),
         ('Gitleaks: проверка секретов','sh ci/gitleaks.sh'),
         ('pgspot: безопасность SQL','sh ci/sql-security.sh'),
@@ -53,7 +52,17 @@ def main():
             'enableQueueOptimization':'true','quietPeriodMode':'USE_CUSTOM','quietPeriod':'30'})}]},
         'features':{'feature':[{'type':'xml-report-plugin','properties':p({
             'xmlReportParsing.reportType':'junit','xmlReportParsing.reportDirs':'reports/tests.xml'})}]}}
-    api('POST','buildTypes',data)
+    if not exists:
+        try:api('POST','buildTypes',data)
+        except RuntimeError:
+            # TeamCity 2026.2 may report a REST serialization error after the
+            # complete configuration was persisted. Read and verify below;
+            # never retry creation or silently replace an existing pipeline.
+            if not any(item['id']=='Vershina_Production' for item in api('GET','buildTypes').get('buildType',[])):
+                raise
+    actual=api('GET','buildTypes/id:Vershina_Production/steps').get('step',[])
+    selected=[(item['name'],next((value.get('value','') for value in item['properties']['property'] if value['name']=='script.content'),'')) for item in actual]
+    if selected!=steps:raise RuntimeError('Existing PROD steps differ from the prepared workflow; no replacement performed.')
     api('PUT','buildTypes/id:Vershina_Production/paused','true',text=True)
     print('Prepared paused PROD pipeline and globally unique image identities; user roles unchanged.')
 

@@ -23,7 +23,7 @@ else:
 def api(method,path,data=None,text=False):
     body=None if data is None else (data.encode() if text else json.dumps(data).encode())
     request=urllib.request.Request(URL+'/app/rest/'+path,body,method=method,
-        headers={'Authorization':AUTH,'Accept':'application/json',
+        headers={'Authorization':AUTH,'Accept':'text/plain' if text else 'application/json',
                  'Content-Type':'text/plain' if text else 'application/json'})
     try:
         with urllib.request.urlopen(request,timeout=90) as response:

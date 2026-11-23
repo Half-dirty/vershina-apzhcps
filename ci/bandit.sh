@@ -10,7 +10,7 @@ rm -f reports/bandit.json reports/gitleaks.json reports/tests.xml \
     reports/stage-deployment.json reports/revision.txt reports/image.txt reports/image-id.txt \
     reports/sql-security.json reports/prod-deployment.json \
     reports/schema-comparison.json reports/database-backup.json \
-    reports/backup-verification.json reports/schema-migration.json
+    reports/backup-verification.json reports/schema-migration.json reports/protocol-tests.xml
 scanner='ghcr.io/pycqa/bandit/bandit@sha256:e4719e136e3a4fa8d19cfb0e58e292b253d3202b4a32e7433c98df963391210e'
 result=0
 docker run --rm --network none --read-only --cap-drop ALL \
