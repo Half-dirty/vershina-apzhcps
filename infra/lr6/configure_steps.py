@@ -19,7 +19,10 @@ def main():
             ids.append(api('POST',path,data)['id'])
     # Place security gates before Docker build/publication and STAGE delivery.
     order=ids+[step['id'] for step in steps if step['id'] not in ids]
-    api('PUT',path+'/order',{'step':[{'id':identifier} for identifier in order]})
+    current={step['id']:step for step in api('GET',path)['step']}
+    preserved=[{key:value for key,value in current[identifier].items()
+                if key in ['id','name','type','properties','disabled']} for identifier in order]
+    api('PUT',path,{'step':preserved})
     print('Configured required Bandit and Gitleaks gates before build and delivery.')
 
 if __name__=='__main__':main()

@@ -1,0 +1,93 @@
+{
+  "count": 4,
+  "step": [
+    {
+      "id": "RUNNER_5",
+      "name": "Bandit: безопасность Python",
+      "type": "simpleRunner",
+      "properties": {
+        "count": 3,
+        "property": [
+          {
+            "name": "script.content",
+            "value": "sh ci/bandit.sh"
+          },
+          {
+            "name": "teamcity.step.mode",
+            "value": "default"
+          },
+          {
+            "name": "use.custom.script",
+            "value": "true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RUNNER_6",
+      "name": "Gitleaks: поиск секретов",
+      "type": "simpleRunner",
+      "properties": {
+        "count": 3,
+        "property": [
+          {
+            "name": "script.content",
+            "value": "sh ci/gitleaks.sh"
+          },
+          {
+            "name": "teamcity.step.mode",
+            "value": "default"
+          },
+          {
+            "name": "use.custom.script",
+            "value": "true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RUNNER_7",
+      "name": "Docker → PostgreSQL-тесты → публикация dev/prod",
+      "type": "simpleRunner",
+      "properties": {
+        "count": 3,
+        "property": [
+          {
+            "name": "script.content",
+            "value": "sh ci/build.sh"
+          },
+          {
+            "name": "teamcity.step.mode",
+            "value": "default"
+          },
+          {
+            "name": "use.custom.script",
+            "value": "true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RUNNER_8",
+      "name": "Доставка dev на STAGE",
+      "type": "simpleRunner",
+      "properties": {
+        "count": 3,
+        "property": [
+          {
+            "name": "script.content",
+            "value": "case \"$BUILD_BRANCH\" in dev|refs/heads/dev|'<default>') sh ci/deploy-stage.sh ;; *) echo \"STAGE delivery skipped for this branch\" ;; esac"
+          },
+          {
+            "name": "teamcity.step.mode",
+            "value": "default"
+          },
+          {
+            "name": "use.custom.script",
+            "value": "true"
+          }
+        ]
+      }
+    }
+  ]
+}
