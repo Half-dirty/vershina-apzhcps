@@ -1,0 +1,14 @@
+{
+  "hypervisor": "VMware Workstation 17.0.2",
+  "os": "Ubuntu Server 24.04 LTS amd64",
+  "management_network": "VMnet2 host-only 192.168.26.0/24",
+  "host_address": "192.168.26.1",
+  "outbound_network": "VMnet8 NAT with DHCP",
+  "image_url": "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.vmdk",
+  "image_sha256": "9a1e3959c9f4ad9d4752101fd4ff9a43191fb7d72e61fa20e033f9fd235ce794",
+  "stands": [
+    {"name": "test", "hostname": "vershina-test", "address": "192.168.26.51", "memory_mb": 4096, "cpus": 2, "disk_gb": 24},
+    {"name": "stage", "hostname": "vershina-stage", "address": "192.168.26.52", "memory_mb": 2048, "cpus": 2, "disk_gb": 24},
+    {"name": "prod", "hostname": "vershina-prod", "address": "192.168.26.53", "memory_mb": 2048, "cpus": 2, "disk_gb": 24}
+  ]
+}

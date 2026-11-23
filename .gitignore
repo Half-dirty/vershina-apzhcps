@@ -9,3 +9,9 @@ reports/runtime/
 *.sqlite3
 *.sqlite3-*
 .coverage
+~$*
+*.vmx
+*.vmdk
+*.vmem
+*.nvram
+*.vmss
