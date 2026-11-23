@@ -1,0 +1,36 @@
+{
+  "stand": "STAGE",
+  "phase": "manual schema before application delivery",
+  "validated_feature_build": 32,
+  "validated_revision": "dd8b14a94ac1f4398cbf551623507d83e7a0990d",
+  "test_target_schema": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+  "before_schema": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+  "after_schema": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+  "note_column": "YES|text",
+  "counts_before": "6|10|8|24",
+  "counts_after": "6|10|8|24",
+  "health_before": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "STAGE",
+    "version": "0.3.0+aa16478",
+    "database": "postgresql"
+  },
+  "health_after": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "STAGE",
+    "version": "0.3.0+aa16478",
+    "database": "postgresql"
+  },
+  "django_state_recorded_after_real_ddl": true,
+  "migrations": [
+    "0001_initial",
+    "0002_ascentgroup_note"
+  ],
+  "backup": {
+    "file": ".local/backups/stage-before-note-dd8b14a.dump",
+    "sha256": "4f56aa3e5465bfc676d1cafcef2ae5bbaff4dc0fe582fb6b5016745f3aa2fb18",
+    "bytes": 39295
+  }
+}
