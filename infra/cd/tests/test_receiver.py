@@ -1,6 +1,7 @@
 """Protocol checks do not connect to SSH, Docker or a real course database."""
 from pathlib import Path
 import gzip
+import hashlib
 import importlib.util
 import io
 import json
@@ -37,6 +38,23 @@ def image_archive(repo_tag,oci_tag=None):
     return io.BytesIO(gzip.compress(data.getvalue()))
 
 class DeliveryProtocol(unittest.TestCase):
+    def test_linked_provenance_is_accepted_without_allowing_more_tags(self):
+        main={'digest':'sha256:'+'a'*64,'mediaType':'application/vnd.oci.image.manifest.v1+json',
+              'annotations':{'io.containerd.image.name':receiver.REPOSITORY+':'+TAG,'org.opencontainers.image.ref.name':TAG}}
+        raw=json.dumps({'layers':[{'mediaType':'application/vnd.in-toto+json'}]}).encode()
+        digest=hashlib.sha256(raw).hexdigest()
+        extra={'digest':'sha256:'+digest,'annotations':{'io.containerd.manifest.subject':main['digest']}}
+        data=io.BytesIO()
+        with tarfile.open(fileobj=data,mode='w') as archive:
+            entry=tarfile.TarInfo('blobs/sha256/'+digest);entry.size=len(raw);archive.addfile(entry,io.BytesIO(raw))
+        data.seek(0)
+        with tarfile.open(fileobj=data) as archive:
+            receiver.validate_oci(archive,[main,extra],TAG)
+            with self.assertRaises(ValueError):
+                receiver.validate_oci(archive,[main,{**extra,'annotations':{'io.containerd.manifest.subject':'sha256:'+'b'*64}}],TAG)
+            with self.assertRaises(ValueError):
+                receiver.validate_oci(archive,[main,{**extra,'annotations':{**extra['annotations'],'org.opencontainers.image.ref.name':'foreign'}}],TAG)
+
     def test_valid_tag_must_match_revision(self):
         self.assertEqual(receiver.validate('deploy '+TAG+' '+REVISION,'STAGE'),('deploy',TAG,REVISION))
         with self.assertRaises(ValueError):receiver.validate('deploy '+TAG+' '+'b'*40,'STAGE')

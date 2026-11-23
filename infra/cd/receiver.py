@@ -6,6 +6,7 @@ entry with restrict,command=...; no shell, forwarding or general file access.
 """
 from pathlib import Path
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -45,6 +46,42 @@ def validate(original,stand):
     if arguments[0]=='deploy' and len(arguments)==3 and arguments[2]==match.group(1):return 'deploy',arguments[1],arguments[2]
     raise ValueError('Image tag and source revision must match.')
 
+def validate_oci(archive,entries,tag):
+    named=[entry for entry in entries if 'io.containerd.image.name' in entry.get('annotations',{})]
+    if len(named)!=1 or len(entries)>32:raise ValueError('Expected exactly one named OCI image reference.')
+    main=named[0];annotations=main['annotations']
+    if annotations.get('io.containerd.image.name') not in [REPOSITORY+':'+tag,'docker.io/'+REPOSITORY+':'+tag] or annotations.get('org.opencontainers.image.ref.name')!=tag:
+        raise ValueError('OCI index contains an unexpected image reference.')
+    extras=[entry for entry in entries if entry is not main]
+    if not extras:return
+
+    def metadata(descriptor):
+        digest=descriptor.get('digest','')
+        if not re.fullmatch(r'sha256:[0-9a-f]{64}',digest):raise ValueError('Invalid OCI metadata digest.')
+        member=archive.getmember('blobs/sha256/'+digest.split(':')[1])
+        if not member.isfile() or member.size>2*1024*1024:raise ValueError('Invalid OCI metadata blob.')
+        raw=archive.extractfile(member).read()
+        if hashlib.sha256(raw).hexdigest()!=digest.split(':')[1]:raise ValueError('OCI metadata checksum mismatch.')
+        return json.loads(raw)
+
+    # Docker 29 can attach untagged in-toto provenance references. Accept only
+    # attestations tied to the expected image graph, never another named image.
+    reachable=set();pending=[main]
+    while pending:
+        descriptor=pending.pop();digest=descriptor.get('digest')
+        if digest in reachable:continue
+        if len(reachable)>=32:raise ValueError('OCI image graph exceeds the course limit.')
+        reachable.add(digest)
+        if descriptor.get('mediaType')=='application/vnd.oci.image.index.v1+json':
+            pending.extend(metadata(descriptor).get('manifests',[]))
+    for entry in extras:
+        annotations=entry.get('annotations',{})
+        if set(annotations)!={'io.containerd.manifest.subject'} or annotations['io.containerd.manifest.subject'] not in reachable:
+            raise ValueError('Unexpected untagged OCI reference.')
+        layers=metadata(entry).get('layers',[])
+        if not layers or any(layer.get('mediaType')!='application/vnd.in-toto+json' for layer in layers):
+            raise ValueError('Only linked in-toto provenance metadata is accepted.')
+
 def load_image(tag,stream):
     private=ROOT/'.local';private.mkdir(exist_ok=True)
     # No extraction onto the guest filesystem. Docker receives only a validated
@@ -71,10 +108,7 @@ def load_image(tag,stream):
             index_member=archive.getmember('index.json')
             if index_member.size>65536:raise ValueError('Invalid OCI index.')
             entries=json.load(archive.extractfile(index_member)).get('manifests',[])
-            if len(entries)!=1:raise ValueError('Expected exactly one OCI image reference.')
-            annotations=entries[0].get('annotations',{})
-            if annotations.get('io.containerd.image.name') not in [REPOSITORY+':'+tag,'docker.io/'+REPOSITORY+':'+tag] or annotations.get('org.opencontainers.image.ref.name')!=tag:
-                raise ValueError('OCI index contains an unexpected image reference.')
+            validate_oci(archive,entries,tag)
         command('docker','load','--input',temporary.name)
     user=command('docker','image','inspect',REPOSITORY+':'+tag,'--format','{{.Config.User}}')
     if user!='10001:10001':raise ValueError('Application must run as UID/GID 10001.')

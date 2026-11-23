@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "Bandit findings: {'LOW': 64, 'MEDIUM': 3, 'HIGH': 0} ; scan errors: 0\nGitleaks completed: no detected secrets; every finding blocks the build.\n",
+  "stderr": ""
+}
