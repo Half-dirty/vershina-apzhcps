@@ -1,0 +1,21 @@
+{
+  "stand": "test",
+  "url": "http://192.168.26.51:8080",
+  "group_id": 1,
+  "note_saved_and_reloaded": true,
+  "group_roster_unchanged": true,
+  "roster": [
+    "Алексей Демин",
+    "Анна Кедрова",
+    "Мария Лесная"
+  ],
+  "mobile_no_page_overflow": true,
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "TEST",
+    "version": "0.4.0+087aaae",
+    "database": "postgresql"
+  },
+  "page_errors": []
+}

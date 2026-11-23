@@ -200,6 +200,7 @@ CREATE TABLE public.club_ascentgroup (
     started_at timestamp with time zone NOT NULL,
     ended_at timestamp with time zone,
     mountain_id bigint NOT NULL,
+    note text,
     CONSTRAINT ascent_end_after_start CHECK (((ended_at IS NULL) OR (ended_at >= started_at)))
 );
 

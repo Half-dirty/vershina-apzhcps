@@ -1,0 +1,24 @@
+{
+  "stand": "TEST",
+  "build": 31,
+  "revision": "087aaae48449a4930eee7ad0230611d9733e69ce",
+  "image": "nkuznetsov241326/vershina:ci-31-087aaae48449a4930eee7ad0230611d9733e69ce",
+  "health": {
+    "project": "vershina",
+    "status": "ok",
+    "environment": "TEST",
+    "version": "0.4.0+087aaae",
+    "database": "postgresql"
+  },
+  "before_counts": "7|10|8|24",
+  "after_counts": "7|10|8|24",
+  "before_schema_sha256": "aa47689fc7359b93308009031e9050f8a5d443910db4c11f8c286b4696b36a51",
+  "after_schema_sha256": "5075eb173e27c5d1c6935bc796d445ba58a2f46f355c15e80dbe0408e1c5f24e",
+  "backup": {
+    "file": ".local/backups/test-before-note-087aaae.dump",
+    "sha256": "ce19530b47c269b663147e0deeb04f3843157be1b12ba149de6b84cd76dea8ad",
+    "bytes": 39428
+  },
+  "note_column": "YES|text",
+  "migrations": "Django migrate applied 0002_ascentgroup_note; no seed or volume removal"
+}

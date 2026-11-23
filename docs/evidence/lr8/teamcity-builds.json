@@ -1,0 +1,74 @@
+[
+  {
+    "id": 30,
+    "number": "30",
+    "branchName": "feature/lr8-manual-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 54",
+    "startDate": "20261123T181959+0000",
+    "finishDate": "20261123T182040+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/30",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "66fc6b1e024b86cab1e1af8e531df1f9ccd2d53c",
+          "vcsBranchName": "refs/heads/feature/lr8-manual-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T181959+0000"
+    },
+    "test_summary": {
+      "total": 54,
+      "failed": 0,
+      "passed": 54
+    }
+  },
+  {
+    "id": 31,
+    "number": "31",
+    "branchName": "feature/lr8-manual-schema",
+    "status": "SUCCESS",
+    "state": "finished",
+    "statusText": "Tests passed: 54",
+    "startDate": "20261123T182312+0000",
+    "finishDate": "20261123T182343+0000",
+    "webUrl": "http://192.168.26.51:8111/buildConfiguration/Vershina_Container/31",
+    "revisions": {
+      "count": 1,
+      "revision": [
+        {
+          "version": "087aaae48449a4930eee7ad0230611d9733e69ce",
+          "vcsBranchName": "refs/heads/feature/lr8-manual-schema",
+          "vcs-root-instance": {
+            "id": "1",
+            "vcs-root-id": "Vershina_Git",
+            "name": "Half-dirty / vershina-apzhcps",
+            "href": "/app/rest/vcs-root-instances/id:1"
+          }
+        }
+      ]
+    },
+    "triggered": {
+      "type": "vcs",
+      "details": "jetbrains.git",
+      "date": "20261123T182311+0000"
+    },
+    "test_summary": {
+      "total": 54,
+      "failed": 0,
+      "passed": 54
+    }
+  }
+]
