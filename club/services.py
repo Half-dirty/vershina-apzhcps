@@ -57,6 +57,14 @@ def create_group(*, data):
     return group
 
 @checked_action
+def save_group_note(*, group_pk, note):
+    group = AscentGroup.objects.select_for_update().get(pk=group_pk)
+    group.note = note or None
+    group.full_clean()
+    group.save(update_fields=['note'])
+    return group
+
+@checked_action
 def add_member(*, group_pk, climber):
     group = AscentGroup.objects.select_for_update().get(pk=group_pk)
     if group.ended_at:

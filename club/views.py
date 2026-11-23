@@ -108,8 +108,13 @@ def new_group(request):
 def group_detail(request, pk):
     group = get_object_or_404(AscentGroup.objects.select_related('mountain'), pk=pk)
     member_form, finish_form = forms.MemberForm(), forms.FinishForm()
+    note_form = forms.GroupNoteForm(initial={'note':group.note or ''})
     if request.method == 'POST':
-        if request.POST.get('action') == 'member':
+        if request.POST.get('action') == 'note':
+            note_form = forms.GroupNoteForm(request.POST)
+            form = note_form
+            operation = lambda: services.save_group_note(group_pk=pk, note=form.cleaned_data['note'], user=request.user)
+        elif request.POST.get('action') == 'member':
             member_form = forms.MemberForm(request.POST)
             form = member_form
             operation = lambda: services.add_member(group_pk=pk, climber=form.cleaned_data['climber'], user=request.user)
@@ -127,7 +132,8 @@ def group_detail(request, pk):
                 return redirect('group', pk=pk)
         else:
             invalid_form_hook(request, form)
-    return render(request, 'club/group.html', {'group': group, 'member_form': member_form, 'finish_form': finish_form})
+    return render(request, 'club/group.html', {'group': group, 'member_form': member_form,
+                                             'finish_form': finish_form, 'note_form':note_form})
 
 @login_required
 def reports(request):

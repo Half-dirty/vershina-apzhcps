@@ -31,6 +31,7 @@ class AscentGroup(models.Model):
     mountain = models.ForeignKey(Mountain, on_delete=models.PROTECT, related_name='ascents', verbose_name='Вершина')
     started_at = models.DateTimeField('Начало восхождения')
     ended_at = models.DateTimeField('Завершение', null=True, blank=True)
+    note = models.TextField('Примечание', max_length=1000, null=True, blank=True)
     members = models.ManyToManyField(Climber, through='Membership', related_name='ascents', verbose_name='Участники')
 
     class Meta:
