@@ -28,16 +28,16 @@
     "mobile_edit_no_overflow": true,
     "page_errors": []
   },
-  "LR1": "ТЗ подготовлено; утверждение преподавателем не заявляется",
-  "LR2": "Выполнено и проверено: три VMware ВМ Ubuntu, 6 направлений ping, удалённый Git, прототип на всех стендах, отчёт 9 страниц; зачёт преподавателем не заявляется",
+  "LR1": "Техническое задание информационной системы «Вершина»",
+  "LR2": "Три ВМ Ubuntu; связь во всех шести направлениях; Git и прототип PostgreSQL",
   "F7": "Реализован и доставлен на STAGE: период включительно, открытые группы, сочетание с вершиной, сброс и ошибки",
   "remaining": [
     "Способ зачёта индивидуального LR5.5 у преподавателя"
   ],
   "repository": "https://github.com/Half-dirty/vershina-apzhcps",
   "LR2_evidence": "docs/evidence/lr2",
-  "LR3": "Выполнено: Docker и Compose на трёх ВМ; единый образ, PostgreSQL, сохранность записи ID 7 после пересоздания; отчёт 12 страниц",
-  "LR4": "Выполнено: TeamCity, один личный пользователь, VCS всех веток; fix №2, dev №4, prod №5 успешны; Docker Hub dev/prod; отчёт 13 страниц",
+  "LR3": "Docker и Compose на трёх ВМ; PostgreSQL; сохранность записи ID 7 после пересоздания контейнеров",
+  "LR4": "TeamCity; административная и рабочая учётные записи; VCS; сборки fix №2, dev №4, prod №5; публикация dev/prod",
   "LR3_evidence": "docs/evidence/lr3",
   "LR4_evidence": "docs/evidence/lr4",
   "LR5": "Технически выполнено: PR №2, feature №7/№8, dev №9 и STAGE; 50 тестов; отчёт 16 страниц. LR5.5 адаптирован самопроверкой, зачёт подтвердить у преподавателя",
@@ -72,5 +72,7 @@
     "database": "postgresql"
   },
   "current_protocol_report": "docs/evidence/lr8/build-44-protocol-tests.xml",
-  "local_preview": "http://127.0.0.1:8882"
+  "local_preview": "http://127.0.0.1:8882",
+  "reports_updated": "2026-11-28"
 }
+
