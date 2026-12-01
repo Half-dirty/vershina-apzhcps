@@ -14,5 +14,6 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Не удалось подготовить локальный кабинет. Существующая конфигурация сохранена.' }
     & $pythonPath manage.py check
     if ($LASTEXITCODE -ne 0) { throw 'Проверка Django не пройдена.' }
+    & (Join-Path $PSScriptRoot 'Protect-LocalAccess.ps1')
     Write-Output 'Подготовка завершена. Откройте Запустить Вершину.bat. Данные входа находятся в .local/access.txt.'
 } finally { Pop-Location }
