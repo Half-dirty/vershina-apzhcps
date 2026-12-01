@@ -19,10 +19,12 @@ function Assert-File([string]$Path) { if (-not (Test-Path -LiteralPath $Path -Pa
 function Get-VmPath([string]$Name) { return Join-Path $vmRoot "$Name\vershina-$Name.vmx" }
 function Run-Ssh([string]$Address,[switch]$Interactive) {
     Assert-File $sshTool; Assert-File $sshKey; Assert-File $knownHosts
-    $knownHostsOption='UserKnownHostsFile="'+$knownHosts.Replace('\','/')+'"'
-    $sshArgs=@('-i',$sshKey,'-o','IdentitiesOnly=yes','-o','StrictHostKeyChecking=yes','-o',$knownHostsOption,'-o','ConnectTimeout=5','-o','BatchMode=yes')
-    if ($Interactive) { & $sshTool @sshArgs "lab@$Address" }
-    else { & $sshTool @sshArgs "lab@$Address" 'docker ps' }
+    # A config file preserves quoted paths with spaces in Windows PowerShell 5.1.
+    $clientConfig=Join-Path $projectRoot '.local\ssh\portable-client.conf'
+    $configLines=@('Host *','    User lab','    IdentitiesOnly yes','    StrictHostKeyChecking yes','    BatchMode yes','    ConnectTimeout 5',('    IdentityFile "'+$sshKey.Replace('\','/')+'"'),('    UserKnownHostsFile "'+$knownHosts.Replace('\','/')+'"'))
+    [IO.File]::WriteAllLines($clientConfig,$configLines,(New-Object System.Text.UTF8Encoding($false)))
+    if ($Interactive) { & $sshTool -F $clientConfig $Address }
+    else { & $sshTool -F $clientConfig $Address 'docker ps' }
     if ($LASTEXITCODE -ne 0) { throw "Не удалось подключиться к $Address. Запустите стенды кнопкой 01 и дождитесь загрузки. Проверка ключа сервера не отключается." }
 }
 switch ($Action) {

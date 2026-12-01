@@ -1,5 +1,6 @@
 ﻿$ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
+& (Join-Path $PSScriptRoot 'Protect-LocalAccess.ps1')
 $base=Split-Path -Parent $projectRoot
 $repoName=Split-Path -Leaf $projectRoot
 $ascii=New-Object System.Text.ASCIIEncoding
