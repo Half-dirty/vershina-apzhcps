@@ -19,7 +19,8 @@ function Assert-File([string]$Path) { if (-not (Test-Path -LiteralPath $Path -Pa
 function Get-VmPath([string]$Name) { return Join-Path $vmRoot "$Name\vershina-$Name.vmx" }
 function Run-Ssh([string]$Address,[switch]$Interactive) {
     Assert-File $sshTool; Assert-File $sshKey; Assert-File $knownHosts
-    $sshArgs=@('-i',$sshKey,'-o','IdentitiesOnly=yes','-o','StrictHostKeyChecking=yes','-o',"UserKnownHostsFile=$knownHosts",'-o','ConnectTimeout=5','-o','BatchMode=yes')
+    $knownHostsOption='UserKnownHostsFile="'+$knownHosts.Replace('\','/')+'"'
+    $sshArgs=@('-i',$sshKey,'-o','IdentitiesOnly=yes','-o','StrictHostKeyChecking=yes','-o',$knownHostsOption,'-o','ConnectTimeout=5','-o','BatchMode=yes')
     if ($Interactive) { & $sshTool @sshArgs "lab@$Address" }
     else { & $sshTool @sshArgs "lab@$Address" 'docker ps' }
     if ($LASTEXITCODE -ne 0) { throw "Не удалось подключиться к $Address. Запустите стенды кнопкой 01 и дождитесь загрузки. Проверка ключа сервера не отключается." }
