@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "reports": [
+    {
+      "file": "Лабораторная работа 1.docx",
+      "sha256": "242f24fc6d9579b37fe4145ab6ecd629b8d9c85a3c05c87b781b36a796217769"
+    },
+    {
+      "file": "Лабораторная работа 2.docx",
+      "sha256": "ee452c53c38bbb94c5d6cedb93a30452af058626db2b6f8b46212d6f5a5411b7"
+    },
+    {
+      "file": "Лабораторная работа 3.docx",
+      "sha256": "ac83ffa4971903ba77e3a4ab551e4d2655262c569f803d1a73668eda31132989"
+    },
+    {
+      "file": "Лабораторная работа 4.docx",
+      "sha256": "87ca96ecfccc9cc090da9ea88385e3fbaa5fafc31edefa66efefbe64efa4f21b"
+    },
+    {
+      "file": "Лабораторная работа 5.docx",
+      "sha256": "e47052723472d1294ac12261bc8e85cdb4976f3f0c94fab7505bb719660d3dd9"
+    },
+    {
+      "file": "Лабораторная работа 6.docx",
+      "sha256": "db24e874ec206cf69acac41a1d26df560bf3bb8ebd8c20af1445855cd2d61f92"
+    },
+    {
+      "file": "Лабораторная работа 7.docx",
+      "sha256": "d23a1dc84025971d5381bf00c82d3e2e2aa2095b784ec2177e6c6d45e4fa3812"
+    },
+    {
+      "file": "Лабораторная работа 8.docx",
+      "sha256": "0547f459b3f6b5eeb88ab86fe6187a0d9171d2faaf991ca101df70b85d3f054b"
+    }
+  ]
+}
