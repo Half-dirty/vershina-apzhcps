@@ -11,11 +11,14 @@ $buttons=[ordered]@{
  '02 Открыть VMware.bat'='VMware'
  '07 Docker на стендах.bat'='Containers'
  '08 Открыть исходники.bat'='Source'
+ 'SSH TEST.bat'='SshTest'
+ 'SSH STAGE.bat'='SshStage'
+ 'SSH PROD.bat'='SshProd'
 }
 foreach($entry in $buttons.GetEnumerator()) {
  $path=Join-Path $base $entry.Key
- if(Test-Path -LiteralPath $path) { throw "Файл уже существует: $path" }
  $content="@echo off`r`nchcp 65001 >nul`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0$repoName\scripts\Manage-Lab.ps1`" -Action $($entry.Value)`r`npause`r`n"
+ if((Test-Path -LiteralPath $path) -and [IO.File]::ReadAllText($path) -ne $content) { throw "Файл уже существует с другим содержимым: $path" }
  [IO.File]::WriteAllText($path,$content,$ascii)
 }
 $links=[ordered]@{'03 TeamCity.url'='http://192.168.26.51:8111';'04 TEST.url'='http://192.168.26.51:8080';'05 STAGE.url'='http://192.168.26.52:8080';'06 PROD.url'='http://192.168.26.53:8080'}
