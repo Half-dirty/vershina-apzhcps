@@ -13,10 +13,12 @@ if not env.exists():
     env.write_text('\n'.join([
         'DJANGO_SECRET_KEY='+secrets.token_urlsafe(48), 'DJANGO_DEBUG=1',
         'DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost,testserver',
-        'DB_ENGINE=sqlite', 'APP_ENV=LOCAL', 'ENABLE_PERIOD_FILTER=0', '',
+        'DB_ENGINE=sqlite', 'APP_ENV=LOCAL', 'ENABLE_PERIOD_FILTER=1',
+        'APP_VERSION='+(root/'VERSION').read_text(encoding='utf-8').strip(), '',
     ]), encoding='utf-8')
 os.chdir(root)
 subprocess.run([sys.executable,'manage.py','migrate','--noinput'],check=True)
+subprocess.run([sys.executable,'manage.py','collectstatic','--noinput'],check=True)
 os.environ.setdefault('DJANGO_SETTINGS_MODULE','config.settings')
 import django
 django.setup()
